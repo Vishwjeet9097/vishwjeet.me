@@ -129,7 +129,7 @@ function ResumePage() {
                         <span className="text-white font-semibold">5+ years</span> of experience delivering scalable web applications.<br className="hidden md:block" />
                         <span className="md:inline block mt-1 md:mt-0"> Specialized in <span className="text-primary">Next.js, Tailwind CSS, Laravel</span> & microservices.</span>
                     </p>
-                    
+
                     <div className="flex flex-wrap justify-center gap-6 text-xs md:text-sm font-mono tracking-wider uppercase text-text-muted">
                         <span className="flex items-center gap-2">
                             <span className="w-1 h-1 rounded-full bg-primary" />
@@ -147,9 +147,9 @@ function ResumePage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="flex flex-wrap items-center justify-center gap-4 mb-12 md:mb-16 z-10 w-full px-4"
+                    className="flex flex-wrap items-center justify-center gap-4 mb-4 md:mb-16 z-10 w-full px-4"
                 >
-                    <MagneticButton 
+                    <MagneticButton
                         icon={false}
                         onClick={() => {
                             const link = document.createElement('a');
@@ -170,6 +170,32 @@ function ResumePage() {
                     </MagneticButton>
                 </motion.div>
 
+                {/* Scroll Indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1, duration: 1 }}
+                    className="flex flex-col items-center gap-2 m-0 z-10"
+                >
+                    <span className="text-[10px] uppercase tracking-widest text-white/40 font-mono">
+                        Scroll
+                    </span>
+                    <div className="flex h-10 w-5 md:h-12 md:w-6 justify-center rounded-full border border-white/10 pt-1.5 md:pt-2">
+                        <motion.div
+                            animate={{
+                                y: [0, 14, 0],
+                                opacity: [1, 0, 1],
+                            }}
+                            transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                            }}
+                            className="h-1 w-1 md:h-1.5 md:w-1.5 rounded-full bg-primary"
+                        />
+                    </div>
+                </motion.div>
+
                 {/* 3D Resume Preview with Annotations - Paper on Desk Effect */}
                 <motion.div
                     style={{ y, opacity }}
@@ -177,19 +203,19 @@ function ResumePage() {
                 >
                     {/* Main Resume Card - Tilted like paper on desk */}
                     <motion.div
-                        initial={{ 
-                            opacity: 0, 
-                            rotateX: window.innerWidth < 768 ? 15 : 35, 
-                            rotateY: window.innerWidth < 768 ? -5 : -10, 
-                            y: window.innerWidth < 768 ? 50 : 100, 
-                            scale: window.innerWidth < 768 ? 0.95 : 0.9 
+                        initial={{
+                            opacity: 0,
+                            rotateX: window.innerWidth < 768 ? 15 : 35,
+                            rotateY: window.innerWidth < 768 ? -5 : -10,
+                            y: window.innerWidth < 768 ? 50 : 100,
+                            scale: window.innerWidth < 768 ? 0.95 : 0.9
                         }}
-                        animate={{ 
-                            opacity: 1, 
-                            rotateX: window.innerWidth < 768 ? 12 : 25, 
-                            rotateY: window.innerWidth < 768 ? -4 : -8, 
-                            y: 0, 
-                            scale: window.innerWidth < 768 ? 0.98 : 0.95 
+                        animate={{
+                            opacity: 1,
+                            rotateX: window.innerWidth < 768 ? 12 : 25,
+                            rotateY: window.innerWidth < 768 ? -4 : -8,
+                            y: 0,
+                            scale: window.innerWidth < 768 ? 0.98 : 0.95
                         }}
                         transition={{ duration: 1.2, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
                         style={{
@@ -315,7 +341,7 @@ function ResumePage() {
                                         company="National E-Governance Division (DIC), MeITY, New delhi"
                                         period="Jun 2025 - Present"
                                         description="Spearheaded the development of web applications using microservices architecture. Managed frontend and backend systems, focusing on performance optimization. Collaborated in an Agile environment, designing RESTful APIs."
-                                        highlights={["Angular","Ionic","Microservices Architecture", "Performance Optimization", "RESTful APIs"]}
+                                        highlights={["Angular", "Ionic", "Microservices Architecture", "Performance Optimization", "RESTful APIs"]}
                                     />
                                     <ExperienceItem
                                         title="Full-Stack Developer"
@@ -425,31 +451,7 @@ function ResumePage() {
                     <div className="hidden md:block absolute -bottom-20 left-0 right-0 h-32 bg-gradient-to-b from-white/5 to-transparent blur-2xl rounded-[100%]" />
                 </motion.div>
 
-                {/* Scroll Indicator */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1, duration: 1 }}
-                    className="absolute bottom-4 md:bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
-                >
-                    <span className="text-[10px] uppercase tracking-widest text-white/40 font-mono">
-                        Scroll
-                    </span>
-                    <div className="flex h-10 w-5 md:h-12 md:w-6 justify-center rounded-full border border-white/10 pt-1.5 md:pt-2">
-                        <motion.div
-                            animate={{
-                                y: [0, 14, 0],
-                                opacity: [1, 0, 1],
-                            }}
-                            transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                            }}
-                            className="h-1 w-1 md:h-1.5 md:w-1.5 rounded-full bg-primary"
-                        />
-                    </div>
-                </motion.div>
+
             </section>
 
             {/* Featured Projects Section */}
