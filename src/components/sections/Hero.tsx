@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Star, ArrowDown, Sparkles } from "lucide-react";
+import { Star, ArrowDown, Sparkles, ArrowUpRight } from "lucide-react";
 import portrait from "@/assets/me.svg";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative z-10 flex min-h-screen w-full flex-col overflow-hidden pt-24"
+      className="relative z-10 flex min-h-[100svh] w-full flex-col overflow-hidden pt-20 md:pt-24"
     >
       {/* ── Ambient glows ──────────────────────────────────── */}
       <div className="pointer-events-none absolute inset-0">
@@ -45,14 +45,14 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.9, y: 50 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1.6, ease, delay: 0.1 }}
-        className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex w-full -translate-x-1/2 justify-center"
+        className="pointer-events-none absolute bottom-[12svh] left-1/2 z-20 flex w-full -translate-x-1/2 justify-center md:bottom-0"
       >
         <img
           src={portrait}
           alt="Vishwjeet Kumar"
           width={469}
           height={532}
-          className="relative z-10 max-h-[85vh] w-[min(500px,90vw)] object-contain object-bottom md:w-[min(650px,60vw)] lg:w-[min(750px,50vw)]"
+          className="relative z-10 max-h-[85svh] w-[min(600px,110vw)] object-contain object-bottom md:max-h-[85vh] md:w-[min(650px,60vw)] lg:w-[min(750px,50vw)]"
           style={{
             filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.65)) drop-shadow(0 0 60px rgba(221,77,6,0.15))",
             maskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.3) 85%, transparent 100%)",
@@ -67,53 +67,57 @@ export function Hero() {
       <div className="relative mx-auto flex w-full max-w-[90%] flex-1 flex-col pb-8 md:pb-12">
 
         {/* UPPER AREA: Title */}
-        <div className="relative mt-8 flex flex-1 flex-col md:mt-12 lg:mt-16">
+        <div className="relative mt-2 flex flex-1 flex-col justify-start md:mt-12 md:justify-center lg:mt-16">
 
           {/* Premium "Hi, I am" Status Pill */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.25 }}
-            className="relative z-40 mb-4 ml-1 inline-flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 backdrop-blur-md"
+            className="relative z-40 mx-auto mb-4 inline-flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md md:mb-4 md:ml-1 md:px-5 md:py-2.5"
           >
             {/* Pulsing indicator dot */}
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ED7A36] opacity-75"></span>
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#DD4D06]"></span>
             </span>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-white/80">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-white/80 md:text-[11px]">
               Hi, I am
             </span>
           </motion.div>
 
-          {/* ─── SINGLE CENTERED NAME: Perfectly balanced mass ──────── */}
-          <div className="relative z-10 flex w-full items-center justify-center">
-            <motion.h1
+          {/* ─── SINGLE CENTERED NAME ──────── */}
+          <div className="relative z-10 flex w-full items-center justify-center text-center">
+            <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease, delay: 0.3 }}
-              className="font-hero uppercase leading-[0.85]"
-              style={{
-                fontSize: "clamp(180px, 20vw, 320px)",
-                fontWeight: 400,
-                background: "linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 60%, rgba(237,122,54,0.3) 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                whiteSpace: "nowrap",
-              }}
+              className="flex w-full flex-col items-center px-2 md:w-auto md:px-0"
             >
-              Vishwjeet&nbsp;&nbsp;Kumar
-            </motion.h1>
+              <h1
+                className="w-full text-center font-hero text-[clamp(76px,24vw,460px)] uppercase leading-[0.8] tracking-tight md:text-[clamp(122px,29vw,460px)]"
+                style={{
+                  fontWeight: 400,
+                  background: "linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 60%, rgba(237,122,54,0.3) 100%)",
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
+                <span className="block md:inline">Vishwjeet</span>
+                <span className="block md:inline md:ml-6">Kumar</span>
+              </h1>
+            </motion.div>
           </div>
 
         </div>
 
         {/* ─── BOTTOM ROW: CTA & Social Proof ──────── */}
-        <div className="relative z-30 mt-auto flex flex-col justify-between gap-10 md:flex-row md:items-end">
+        {/* DESKTOP ROW */}
+        <div className="relative z-30 mt-auto hidden flex-col justify-between gap-10 md:flex md:flex-row md:items-end">
 
           {/* Bottom Left */}
-          <div className="flex max-w-md flex-col gap-4">
+          <div className="mx-auto flex max-w-md flex-col items-center gap-4 text-center md:mx-0 md:items-start md:text-left">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -157,7 +161,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, ease, delay: 1.25 }}
             style={{ animation: "float-slow 7s ease-in-out infinite" }}
-            className="w-full max-w-sm overflow-hidden rounded-2xl md:w-72 lg:w-80"
+            className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl md:mx-0 md:w-72 lg:w-80"
           >
             <div className="relative p-5">
               <div
@@ -204,6 +208,52 @@ export function Hero() {
             </div>
           </motion.div>
         </div>
+
+        {/* MOBILE ROW */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 20 }}
+          transition={{ duration: 1, ease, delay: 0.8 }}
+          className="relative z-30 mt-auto flex flex-col items-center gap-3 pb-0 pt-10 -mb-8 md:hidden"
+        >
+          {/* Social Proof Avatars */}
+          <div className="flex flex-col items-center gap-1.5">
+            <div className="flex items-center -space-x-2.5">
+              {avatarColors.map((color, i) => (
+                <div
+                  key={i}
+                  className="flex h-[34px] w-[34px] items-center justify-center rounded-full border-[2.5px] border-[#120800] text-[9px] font-bold text-white shadow-lg"
+                  style={{ background: color, zIndex: 5 - i }}
+                >
+                  {["V", "I", "S", "H", "U"][i]}
+                </div>
+              ))}
+              <div className="relative z-0 flex h-[34px] w-[34px] items-center justify-center rounded-full border-[2.5px] border-[#120800] bg-white text-black shadow-lg">
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+              </div>
+            </div>
+
+            <div className="mt-1 flex items-center gap-1 font-sans text-[11px] font-medium text-white/90">
+              <Sparkles className="h-3 w-3 text-[#ED7A36]" />
+              Trusted by 15+ clients
+            </div>
+          </div>
+
+          {/* Heading */}
+          <h2 className="px-2 text-center font-hero text-[24px] leading-[1.05] tracking-tight text-white drop-shadow-md">
+            Websites that turn<br />visitors into paying clients
+          </h2>
+
+          {/* Mobile CTA */}
+          <div className="mt-2 w-full px-8">
+            <a href="#contact" className="flex h-[45px] w-full items-center justify-between rounded-full bg-gradient-to-r from-[#DD4D06] to-[#ED7A36] pl-6 pr-1.5 font-sans text-[14px] font-semibold text-white shadow-[0_6px_24px_-4px_rgba(237,122,54,0.6)] transition-transform active:scale-95">
+              Start a project
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#DD4D06]">
+                <ArrowUpRight className="h-4 w-4" strokeWidth={3} />
+              </span>
+            </a>
+          </div>
+        </motion.div>
       </div>
 
       {/* ══════════════════════════════════════════════════════
