@@ -161,7 +161,7 @@ function ResumePage() {
                             document.body.removeChild(link);
                         }}
                     >
-                        <span className="flex items-center gap-2"><Download size={18} /> Download CV</span>
+                        <span className="flex items-center gap-2 whitespace-nowrap"><Download size={18} /> Download CV</span>
                     </MagneticButton>
                     <MagneticButton
                         variant="ghost"
@@ -475,7 +475,7 @@ function ResumePage() {
             </section>
 
             {/* Featured Projects Section */}
-            <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 relative overflow-hidden">
+            <section id="projects" className="py-16 md:py-24 lg:py-32 px-4 md:px-6 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-surface/30 to-transparent pointer-events-none" />
 
                 <div className="w-full max-w-[90%] mx-auto relative">
@@ -511,7 +511,11 @@ function ResumePage() {
                                     <Sparkles size={12} className="text-primary md:w-4 md:h-4" />
                                     <span className="text-[10px] md:text-xs text-primary font-mono tracking-widest uppercase">E-Commerce</span>
                                 </div>
-                                <h3 className="text-2xl md:text-3xl font-hero font-bold text-white mb-4 group-hover:text-primary transition-colors duration-500">Angel Monkey Ecommerce</h3>
+                                <h3 className="text-2xl md:text-3xl font-hero font-bold text-white mb-4 group-hover:text-primary transition-colors duration-500">
+                                    <a href="https://angelmonkey.in/" target="_blank" rel="noopener noreferrer" className="hover:underline decoration-primary/50 underline-offset-4">
+                                        Angel Monkey Ecommerce
+                                    </a>
+                                </h3>
                                 <div className="text-sm md:text-base text-text-muted leading-relaxed mb-8 space-y-4">
                                     <p>Developed a comprehensive eCommerce platform using Next.js, Laravel, and MySQL, focusing on delivering a seamless shopping experience with cutting-edge web technologies.</p>
                                     <ul className="list-disc pl-4 space-y-2">
@@ -568,6 +572,8 @@ function ResumePage() {
                                         <li><strong className="text-white/90 font-medium">Frontend:</strong> Engineered a highly interactive and visually stunning UI using React and Tailwind CSS.</li>
                                         <li><strong className="text-white/90 font-medium">Backend:</strong> Built a robust server-side architecture using Laravel and MySQL for seamless data management.</li>
                                         <li><strong className="text-white/90 font-medium">CRM Integration:</strong> Implemented a full-featured CRM panel allowing the client to monitor and manage all dynamic aspects.</li>
+                                        <li><strong className="text-white/90 font-medium">Performance Optimization:</strong> Applied caching strategies and optimized database queries to ensure rapid load times for media-heavy content.</li>
+                                        <li><strong className="text-white/90 font-medium">Deployment & CI/CD:</strong> Set up automated deployment pipelines and version control using Git, ensuring smooth and reliable updates.</li>
                                     </ul>
                                 </div>
                                 <div className="flex flex-wrap gap-2 mb-8">
@@ -598,12 +604,15 @@ function ResumePage() {
                             <div className="absolute inset-0 z-50 flex flex-col items-center justify-end pb-8 md:pb-12">
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0500] via-[#0a0500]/95 to-transparent pointer-events-none" />
                                 <div className="relative z-10 cursor-pointer pointer-events-auto" onClick={(e) => { e.stopPropagation(); setShowAllProjects(true); }}>
-                                    <MagneticButton 
-                                        onClick={() => setShowAllProjects(true)}
-                                        className="px-8 py-4 bg-white text-black hover:bg-primary hover:text-white font-bold rounded-full flex items-center gap-2 shadow-[0_0_40px_rgba(255,255,255,0.2)] transition-all duration-500 cursor-pointer"
-                                    >
-                                        View All Projects <ArrowRight size={18} />
-                                    </MagneticButton>
+                                        <MagneticButton 
+                                            onClick={() => setShowAllProjects(true)}
+                                            icon={false}
+                                            className="px-8 py-4 bg-white text-black hover:bg-primary hover:text-white font-bold rounded-full shadow-[0_0_40px_rgba(255,255,255,0.2)] transition-all duration-500 cursor-pointer"
+                                        >
+                                            <span className="flex items-center gap-2 whitespace-nowrap">
+                                                View All Projects <ArrowRight size={18} />
+                                            </span>
+                                        </MagneticButton>
                                 </div>
                             </div>
                         )}
@@ -671,9 +680,12 @@ function ResumePage() {
                                     <span className="text-[10px] md:text-xs text-violet-400 font-mono tracking-widest uppercase">Travel Agency</span>
                                 </div>
                                 <h3 className={`text-2xl md:text-3xl font-hero font-bold text-white mb-4 transition-colors duration-500 ${showAllProjects ? 'group-hover:text-violet-400' : ''}`}>Tripatakaland Travels</h3>
-                                <p className="text-sm md:text-base text-text-muted leading-relaxed mb-8 max-w-3xl">
-                                    Modern travel agency platform for creating and managing dynamic travel packages. Features real-time content updates and role-based access for admins, agents, and customers.
-                                </p>
+                                    <ul className="list-disc pl-4 space-y-2">
+                                        <li><strong className="text-white/90 font-medium">Frontend Development:</strong> Developed a dynamic and responsive user interface with Angular and Tailwind CSS for seamless package browsing.</li>
+                                        <li><strong className="text-white/90 font-medium">Backend Architecture:</strong> Built a scalable RESTful API with Laravel and MySQL to handle real-time bookings and content updates.</li>
+                                        <li><strong className="text-white/90 font-medium">Role-based Access Control:</strong> Implemented secure, multi-tier authentication for admins, travel agents, and end customers.</li>
+                                        <li><strong className="text-white/90 font-medium">Dynamic Packaging:</strong> Created an advanced package management system allowing admins to instantly update itineraries, pricing, and availability.</li>
+                                    </ul>
                                 <div className="flex flex-wrap gap-2 mb-8">
                                     {['Angular', 'Laravel', 'Tailwind', 'MySQL', 'Bootstrap'].map((tech) => (
                                         <span key={tech} className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] md:text-xs font-mono tracking-wide rounded-md">
@@ -695,31 +707,23 @@ function ResumePage() {
                         </motion.div>
                     </div>
 
-                    {/* Gradient Fade Overlay - Melts into background */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: 0.6 }}
-                        className="absolute bottom-0 left-0 right-0 h-64 md:h-80 pointer-events-none z-20"
-                    >
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background backdrop-blur-sm" />
-                        {/* Optional: View All Button */}
-                        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
-                            <motion.button
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, delay: 0.8 }}
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-6 md:px-8 py-3 md:py-4 rounded-full bg-surface/80 backdrop-blur-xl border border-primary/30 text-white hover:bg-primary/10 hover:border-primary transition-all duration-300 shadow-lg hover:shadow-primary/20 flex items-center gap-2 group"
+                    {/* Show Less Button */}
+                    <div className={`flex justify-center mt-12 transition-all duration-700 ${showAllProjects ? 'opacity-100 h-auto' : 'opacity-0 h-0 overflow-hidden pointer-events-none'}`}>
+                        <div className="relative z-10 cursor-pointer pointer-events-auto" onClick={(e) => { e.stopPropagation(); setShowAllProjects(false); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                            <MagneticButton 
+                                onClick={() => {
+                                    setShowAllProjects(false);
+                                    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+                                }}
+                                icon={false}
+                                className="px-8 py-4 bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20 font-bold rounded-full transition-all duration-500 cursor-pointer"
                             >
-                                <span className="text-sm md:text-base font-medium">View All Projects</span>
-                                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform md:w-5 md:h-5" />
-                            </motion.button>
+                                <span className="flex items-center gap-2 whitespace-nowrap">
+                                    Show Less Projects <ArrowRight className="-rotate-90" size={18} />
+                                </span>
+                            </MagneticButton>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
@@ -822,7 +826,7 @@ function ResumePage() {
                             className="h-16 md:h-20 px-8 md:px-12 bg-primary text-black hover:bg-white font-bold text-lg md:text-xl flex items-center gap-3 justify-center w-full sm:w-auto uppercase tracking-wide rounded-full shadow-[0_0_30px_rgba(221,77,6,0.3)] transition-all"
                             onClick={() => window.dispatchEvent(new CustomEvent('openClientInfoModal'))}
                         >
-                            <Mail size={24} /> Start a Project
+                            <span className="flex items-center gap-2 whitespace-nowrap"><Mail size={24} /> Start a Project</span>
                         </MagneticButton>
                         <button
                             onClick={() => window.dispatchEvent(new CustomEvent('openWhatsAppModal'))}

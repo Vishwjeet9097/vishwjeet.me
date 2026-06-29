@@ -155,7 +155,7 @@ export function Contact() {
                 <div className="mt-2 flex items-center justify-between gap-4">
                   <p className="text-[11px] text-white/45" aria-live="polite">
                     {sent ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#ED7A36]">
+                      <span className="inline-flex items-center gap-1.5 text-[#ED7A36] whitespace-nowrap">
                         <Check className="h-3.5 w-3.5" /> Sent — I'll reply within 48h.
                       </span>
                     ) : (
