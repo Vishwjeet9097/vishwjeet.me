@@ -98,70 +98,46 @@ function ResumePage() {
                     ))}
                 </div>
 
-                {/* Trust Badge */}
+                {/* Premium "Available for Hire" Status Pill */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    className="flex flex-col items-center gap-3 mb-6 md:mb-8 w-full max-w-2xl"
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative z-40 mb-6 inline-flex items-center gap-3 rounded-full border border-white/5 bg-white/5 px-4 py-2 backdrop-blur-md"
                 >
-                    <div className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 rounded-full bg-surface/50 backdrop-blur-md border border-white/10">
-                        <div className="flex -space-x-3">
-                            {[
-                                { bg: 'bg-gradient-to-br from-blue-500 to-cyan-500', text: 'V', ring: 'ring-blue-400/30' },
-                                { bg: 'bg-gradient-to-br from-blue-500 to-purple-500', text: 'I', ring: 'ring-violet-400/30' },
-                                { bg: 'bg-gradient-to-br from-pink-500 to-rose-500', text: 'S', ring: 'ring-pink-400/30' },
-                                { bg: 'bg-gradient-to-br from-orange-500 to-amber-500', text: 'H', ring: 'ring-orange-400/30' },
-                                { bg: 'bg-gradient-to-br from-red-500 to-purple-600', text: 'U', ring: 'ring-orange-400/30' }
-                            ].map((item, i) => (
-                                <div 
-                                    key={i} 
-                                    className={`w-7 h-7 md:w-9 md:h-9 rounded-full ${item.bg} border-2 border-background flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300 ring-2 ${item.ring}`}
-                                >
-                                    <span className="text-white text-xs md:text-sm font-bold font-display">{item.text}</span>
-                                </div>
-                            ))}
-                        </div>
-                        <span className="text-xs md:text-sm text-text-muted">Trusted by <span className="text-white font-semibold">20+</span> clients globally</span>
+                    <div className="relative flex h-2 w-2 items-center justify-center">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
                     </div>
-
-                    <div className="flex items-center gap-2 flex-wrap justify-center">
-                        {trustBadges.map((badge, i) => (
-                            <div key={i} className="flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full bg-surface/30 backdrop-blur-md border border-white/10">
-                                <span className={`${badge.color} scale-90 md:scale-100`}>{badge.icon}</span>
-                                <span className="text-[10px] md:text-xs text-text-muted whitespace-nowrap">{badge.label}</span>
-                            </div>
-                        ))}
-                    </div>
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-white/80">
+                        AVAILABLE FOR HIRE
+                    </span>
                 </motion.div>
 
                 {/* Main Heading */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    className="text-center mb-6 md:mb-8 max-w-5xl px-2"
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+                    className="text-center mb-8 md:mb-12 max-w-[90%] px-2 z-10"
                 >
-                    <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold text-white leading-[1.1] md:leading-[1.0] tracking-tighter mb-4 md:mb-6">
-                        Hire a <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-violet-500 to-fuchsia-500">Trusted</span><br />
-                        Full-Stack Developer
+                    <h1 className="font-hero text-[clamp(40px,8vw,120px)] leading-[0.85] uppercase tracking-normal text-white mb-6 md:mb-8">
+                        HIRE A <span className="text-transparent bg-clip-text bg-gradient-to-b from-primary to-[#8a2f00]">TRUSTED</span><br />
+                        DEVELOPER
                     </h1>
-                    <p className="text-base md:text-lg lg:text-xl text-text-muted max-w-3xl mx-auto leading-relaxed mb-4 px-4">
+                    <p className="text-base md:text-lg lg:text-xl text-text-muted max-w-2xl mx-auto leading-relaxed mb-6">
                         <span className="text-white font-semibold">5+ years</span> of experience delivering scalable web applications.<br className="hidden md:block" />
-                        <span className="md:inline block mt-1 md:mt-0"> Specialized in <span className="text-primary">Next.js, Tailwind CSS, Laravel and More...</span></span>
+                        <span className="md:inline block mt-1 md:mt-0"> Specialized in <span className="text-primary">Next.js, Tailwind CSS, Laravel</span> & microservices.</span>
                     </p>
-                    <div className="flex flex-wrap justify-center gap-3 md:gap-4 text-xs md:text-sm text-text-muted px-4">
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0" />
-                            <span className="whitespace-nowrap">20+ Projects</span>
+                    
+                    <div className="flex flex-wrap justify-center gap-6 text-xs md:text-sm font-mono tracking-wider uppercase text-text-muted">
+                        <span className="flex items-center gap-2">
+                            <span className="w-1 h-1 rounded-full bg-primary" />
+                            20+ Projects
                         </span>
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0" />
-                            <span className="whitespace-nowrap">99% Satisfaction</span>
-                        </span>
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0" />
-                            <span className="whitespace-nowrap">Available Now</span>
+                        <span className="flex items-center gap-2">
+                            <span className="w-1 h-1 rounded-full bg-primary" />
+                            99% Satisfaction
                         </span>
                     </div>
                 </motion.div>
@@ -171,10 +147,10 @@ function ResumePage() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="flex flex-col sm:flex-row gap-3 md:gap-4 mb-12 md:mb-16 z-10 w-full max-w-md sm:max-w-none px-4 justify-center"
+                    className="flex flex-wrap items-center justify-center gap-4 mb-12 md:mb-16 z-10 w-full px-4"
                 >
                     <MagneticButton 
-                        className="h-12 md:h-14 px-6 md:px-8 bg-primary text-black hover:bg-white font-bold text-sm md:text-base flex items-center gap-2 justify-center w-full sm:w-auto"
+                        icon={false}
                         onClick={() => {
                             const link = document.createElement('a');
                             link.href = '/Vishwjeet_resume.pdf';
@@ -184,20 +160,20 @@ function ResumePage() {
                             document.body.removeChild(link);
                         }}
                     >
-                        <Download size={18} className="md:w-5 md:h-5" /> Download CV
+                        <span className="flex items-center gap-2"><Download size={18} /> Download CV</span>
                     </MagneticButton>
-                    <button
+                    <MagneticButton
+                        variant="ghost"
                         onClick={() => window.dispatchEvent(new CustomEvent('openClientInfoModal'))}
-                        className="h-12 md:h-14 px-6 md:px-8 rounded-full border border-white/20 text-white hover:bg-white/5 font-medium transition-colors flex items-center gap-2 justify-center text-sm md:text-base w-full sm:w-auto"
                     >
-                        Hire Me <ArrowRight size={16} className="md:w-[18px] md:h-[18px]" />
-                    </button>
+                        Hire Me
+                    </MagneticButton>
                 </motion.div>
 
                 {/* 3D Resume Preview with Annotations - Paper on Desk Effect */}
                 <motion.div
                     style={{ y, opacity }}
-                    className="relative w-full max-w-5xl perspective-2000 px-4 md:px-0"
+                    className="relative w-full max-w-[90%] perspective-2000 px-4 md:px-0"
                 >
                     {/* Main Resume Card - Tilted like paper on desk */}
                     <motion.div
@@ -448,13 +424,39 @@ function ResumePage() {
                     {/* Reflection effect */}
                     <div className="hidden md:block absolute -bottom-20 left-0 right-0 h-32 bg-gradient-to-b from-white/5 to-transparent blur-2xl rounded-[100%]" />
                 </motion.div>
+
+                {/* Scroll Indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1, duration: 1 }}
+                    className="absolute bottom-4 md:bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
+                >
+                    <span className="text-[10px] uppercase tracking-widest text-white/40 font-mono">
+                        Scroll
+                    </span>
+                    <div className="flex h-10 w-5 md:h-12 md:w-6 justify-center rounded-full border border-white/10 pt-1.5 md:pt-2">
+                        <motion.div
+                            animate={{
+                                y: [0, 14, 0],
+                                opacity: [1, 0, 1],
+                            }}
+                            transition={{
+                                duration: 2,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                            }}
+                            className="h-1 w-1 md:h-1.5 md:w-1.5 rounded-full bg-primary"
+                        />
+                    </div>
+                </motion.div>
             </section>
 
             {/* Featured Projects Section */}
             <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-surface/30 to-transparent pointer-events-none" />
 
-                <div className="max-w-7xl mx-auto relative">
+                <div className="w-full max-w-[90%] mx-auto relative">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -616,7 +618,7 @@ function ResumePage() {
 
             {/* Features Section - Why Hire Me */}
             <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 relative">
-                <div className="max-w-7xl mx-auto">
+                <div className="w-full max-w-[90%] mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -660,7 +662,7 @@ function ResumePage() {
 
             {/* Stats Section */}
             <section className="py-12 md:py-16 lg:py-20 px-4 md:px-6">
-                <div className="max-w-5xl mx-auto">
+                <div className="w-full max-w-[90%] mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
