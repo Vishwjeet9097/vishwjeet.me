@@ -176,7 +176,7 @@ export function Hero() {
                       className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#120800] text-[9px] font-bold text-white lg:h-9 lg:w-9 lg:text-[10px]"
                       style={{ background: color, zIndex: 5 - i }}
                     >
-                      {String.fromCharCode(67 + i)}
+                      {["V", "I", "S", "H", "U"][i]}
                     </div>
                   ))}
                 </div>
