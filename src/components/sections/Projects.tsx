@@ -206,7 +206,7 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
 
 export function Projects() {
   return (
-    <section id="projects" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="projects" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>03 — Selected Work</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">

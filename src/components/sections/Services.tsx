@@ -31,7 +31,7 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="services" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>04 — Services</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">

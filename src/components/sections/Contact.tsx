@@ -45,7 +45,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="contact" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>06 — Contact</SectionLabel>
 
       <div className="grid gap-14 lg:grid-cols-12">

@@ -64,7 +64,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="about" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>01 — About</SectionLabel>
 
       {/* Split editorial */}

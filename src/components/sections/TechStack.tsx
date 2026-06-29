@@ -22,7 +22,7 @@ const groups = [
 
 export function TechStack() {
   return (
-    <section id="tech" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="tech" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>05 — Tech Stack</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">

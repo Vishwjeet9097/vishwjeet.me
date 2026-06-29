@@ -66,7 +66,7 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="experience" className="relative mx-auto max-w-[90%] py-32 md:py-44">
+    <section id="experience" className="relative mx-auto max-w-[90%] py-16 md:py-24">
       <SectionLabel>02 — Experience</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">
