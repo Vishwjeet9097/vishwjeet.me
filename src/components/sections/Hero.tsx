@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Star, ArrowDown, Sparkles } from "lucide-react";
-import portrait from "@/assets/portrait.png";
+import portrait from "@/assets/me.svg";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -45,14 +45,14 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.9, y: 50 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1.6, ease, delay: 0.1 }}
-        className="pointer-events-none absolute bottom-0 left-1/2 z-20 w-full -translate-x-1/2"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex w-full -translate-x-1/2 justify-center"
       >
         <img
           src={portrait}
           alt="Vishwjeet Kumar"
-          width={1024}
-          height={1280}
-          className="relative z-10 mx-auto max-h-[85vh] w-auto object-contain"
+          width={469}
+          height={532}
+          className="relative z-10 max-h-[85vh] w-[min(500px,90vw)] object-contain object-bottom md:w-[min(650px,60vw)] lg:w-[min(750px,50vw)]"
           style={{
             filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.65)) drop-shadow(0 0 60px rgba(221,77,6,0.15))",
             maskImage: "linear-gradient(to bottom, black 65%, rgba(0,0,0,0.3) 85%, transparent 100%)",
@@ -65,54 +65,45 @@ export function Hero() {
           HERO COMPOSITION — spans remaining height before marquee
           ══════════════════════════════════════════════════════ */}
       <div className="relative mx-auto flex w-full max-w-[90%] flex-1 flex-col pb-8 md:pb-12">
-        
+
         {/* UPPER AREA: Title */}
         <div className="relative mt-8 flex flex-1 flex-col md:mt-12 lg:mt-16">
-          
-          {/* "Hi, I am" — clean sans-serif matching reference */}
-          <motion.p
+
+          {/* Premium "Hi, I am" Status Pill */}
+          <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.25 }}
-            className="relative z-40 mb-1 ml-1 font-sans text-[clamp(14px,1.5vw,20px)] font-light tracking-wide text-white/80"
+            className="relative z-40 mb-4 ml-1 inline-flex w-fit items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 backdrop-blur-md"
           >
-            Hi, I am
-          </motion.p>
+            {/* Pulsing indicator dot */}
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ED7A36] opacity-75"></span>
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#DD4D06]"></span>
+            </span>
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-white/80">
+              Hi, I am
+            </span>
+          </motion.div>
 
-          {/* ─── SPLIT NAME: Vishwjeet (Left) / Kumar (Right) ──────── */}
-          <div className="relative z-10 flex w-full items-center justify-between">
+          {/* ─── SINGLE CENTERED NAME: Perfectly balanced mass ──────── */}
+          <div className="relative z-10 flex w-full items-center justify-center">
             <motion.h1
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease, delay: 0.3 }}
               className="font-hero uppercase leading-[0.85]"
               style={{
-                fontSize: "clamp(100px, 16vw, 280px)",
+                fontSize: "clamp(180px, 20vw, 320px)",
                 fontWeight: 400,
                 background: "linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 60%, rgba(237,122,54,0.3) 100%)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 color: "transparent",
+                whiteSpace: "nowrap",
               }}
             >
-              Vishwjeet
-            </motion.h1>
-
-            <motion.h1
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1.2, ease, delay: 0.3 }}
-              className="font-hero uppercase leading-[0.85]"
-              style={{
-                fontSize: "clamp(100px, 16vw, 280px)",
-                fontWeight: 400,
-                background: "linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.7) 60%, rgba(237,122,54,0.3) 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-              }}
-            >
-              Kumar
+              Vishwjeet&nbsp;&nbsp;Kumar
             </motion.h1>
           </div>
 
@@ -185,7 +176,7 @@ export function Hero() {
                       className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#120800] text-[9px] font-bold text-white lg:h-9 lg:w-9 lg:text-[10px]"
                       style={{ background: color, zIndex: 5 - i }}
                     >
-                      {String.fromCharCode(65 + i)}
+                      {String.fromCharCode(67 + i)}
                     </div>
                   ))}
                 </div>
