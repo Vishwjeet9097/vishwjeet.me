@@ -66,27 +66,28 @@
   --color-accent-orange-2: var(--accent-orange-2);
   --color-accent-soft: var(--accent-soft);
   --color-text-muted: var(--text-muted);
-  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-hero: "DM Serif Display", "Georgia", serif;
+  --font-display: "Mango Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "Mango Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: #090909;
+  --background: #120800;
   --foreground: #ffffff;
-  --bg-0: #090909;
-  --bg-1: #111111;
+  --bg-0: #120800;
+  --bg-1: #1a0e04;
   --surface: rgba(255, 255, 255, 0.04);
-  --accent-orange: #ff6a00;
-  --accent-orange-2: #ff8c42;
-  --accent-soft: #ff9f45;
+  --accent-orange: #DD4D06;
+  --accent-orange-2: #ED7A36;
+  --accent-soft: #ED7A36;
   --text-muted: rgba(255, 255, 255, 0.65);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: #ff6a00;
+  --primary: #DD4D06;
   --primary-foreground: #ffffff;
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
@@ -172,23 +173,23 @@
 
 @utility font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.04em;
+  letter-spacing: 0.04em !important;
 }
 
 @utility font-hero {
   font-family: var(--font-hero);
-  letter-spacing: -0.03em;
+  letter-spacing: 0.04em !important;
 }
 
 @utility text-gradient-accent {
-  background: linear-gradient(135deg, #ff6a00 0%, #ff9f45 100%);
+  background: linear-gradient(135deg, #DD4D06 0%, #ED7A36 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 @utility text-stroke-accent {
-  -webkit-text-stroke: 1.5px rgba(255, 106, 0, 0.45);
+  -webkit-text-stroke: 1.5px rgba(221, 77, 6, 0.45);
   color: transparent;
 }
 
@@ -199,7 +200,7 @@
 }
 
 @utility glow-accent {
-  box-shadow: 0 10px 40px -10px rgba(255, 106, 0, 0.5), 0 0 80px -20px rgba(255, 106, 0, 0.3);
+  box-shadow: 0 10px 40px -10px rgba(221, 77, 6, 0.5), 0 0 80px -20px rgba(221, 77, 6, 0.3);
 }
 
 @keyframes marquee {

@@ -52,7 +52,7 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="experience" className="relative mx-auto max-w-7xl px-6 py-32 md:py-44">
+    <section id="experience" className="relative mx-auto max-w-[90%] py-32 md:py-44">
       <SectionLabel>02 — Experience</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">
@@ -73,7 +73,7 @@ export function Experience() {
         {/* Vertical line */}
         <span
           aria-hidden
-          className="absolute left-[18px] top-3 bottom-3 w-px bg-gradient-to-b from-[#ff6a00]/60 via-white/10 to-transparent md:left-1/2 md:-translate-x-1/2"
+          className="absolute left-[18px] top-3 bottom-3 w-px bg-gradient-to-b from-[#DD4D06]/60 via-white/10 to-transparent md:left-1/2 md:-translate-x-1/2"
         />
 
         <ul className="space-y-6">
@@ -85,14 +85,14 @@ export function Experience() {
                   {/* Dot */}
                   <span
                     aria-hidden
-                    className="absolute left-[11px] top-7 grid h-4 w-4 place-items-center rounded-full border border-[#ff6a00]/60 bg-[#0b0b0b] md:left-1/2 md:-translate-x-1/2"
+                    className="absolute left-[11px] top-7 grid h-4 w-4 place-items-center rounded-full border border-[#DD4D06]/60 bg-[#0b0b0b] md:left-1/2 md:-translate-x-1/2"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ff6a00] shadow-[0_0_12px_#ff6a00]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#DD4D06] shadow-[0_0_12px_#DD4D06]" />
                   </span>
 
                   <div className={`md:grid md:grid-cols-2 md:gap-12 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
                     <div className={i % 2 ? "md:pl-10" : "md:pr-10 md:text-right"}>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#ff8c42]">{r.period}</p>
+                      <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#ED7A36]">{r.period}</p>
                       <h3 className="mt-2 font-display text-2xl font-bold tracking-tight">{r.company}</h3>
                       <p className="mt-1 text-sm text-white/65">{r.role}</p>
                       <p className={`mt-2 inline-flex items-center gap-1.5 text-xs text-white/45 ${i % 2 ? "" : "md:flex-row-reverse"}`}>
@@ -103,7 +103,7 @@ export function Experience() {
                     <div className={i % 2 ? "md:pr-10" : "md:pl-10"}>
                       <motion.button
                         onClick={() => setOpen(isOpen ? null : i)}
-                        className="group relative w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-left backdrop-blur-sm transition-colors hover:border-[#ff6a00]/40"
+                        className="group relative w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 text-left backdrop-blur-sm transition-colors hover:border-[#DD4D06]/40"
                         data-magnetic
                       >
                         <div className="flex items-start justify-between gap-4">
@@ -126,13 +126,13 @@ export function Experience() {
                               className="overflow-hidden"
                             >
                               <div className="mt-6 border-t border-white/10 pt-5">
-                                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/45">
+                                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-white/45">
                                   Highlights
                                 </p>
                                 <ul className="mt-3 space-y-2">
                                   {r.achievements.map((a) => (
                                     <li key={a} className="flex items-start gap-3 text-[13px] text-white/75">
-                                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#ff6a00]" />
+                                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#DD4D06]" />
                                       {a}
                                     </li>
                                   ))}
@@ -154,7 +154,7 @@ export function Experience() {
 
                         <span
                           aria-hidden
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff6a00]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DD4D06]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                         />
                       </motion.button>
                     </div>

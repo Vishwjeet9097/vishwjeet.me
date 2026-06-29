@@ -61,13 +61,13 @@ export function BackgroundFX() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* base */}
-      <div className="absolute inset-0 bg-[#090909]" />
+      <div className="absolute inset-0 bg-[#120800]" />
       {/* huge orange radial */}
       <div
         className="absolute -bottom-[30vh] left-1/2 h-[110vh] w-[110vw] -translate-x-1/2 rounded-full opacity-60 blur-[120px]"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(255,106,0,0.55), rgba(255,106,0,0.15) 45%, transparent 70%)",
+            "radial-gradient(closest-side, rgba(221,77,6,0.55), rgba(221,77,6,0.15) 45%, transparent 70%)",
         }}
       />
       {/* secondary glow */}
@@ -75,7 +75,7 @@ export function BackgroundFX() {
         className="absolute -top-[20vh] -right-[15vw] h-[70vh] w-[70vh] rounded-full opacity-40 blur-[100px]"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(255,140,66,0.35), transparent 70%)",
+            "radial-gradient(closest-side, rgba(237,122,54,0.35), transparent 70%)",
         }}
       />
       {/* stars */}

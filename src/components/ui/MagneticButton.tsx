@@ -42,7 +42,7 @@ export function MagneticButton({
     <span className="relative z-10 inline-flex items-center gap-3">
       <span>{children}</span>
       {icon && (
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-white/95 text-[#1a0a00] transition-transform duration-500 group-hover:rotate-45">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-white/95 text-[#120800] transition-transform duration-500 group-hover:rotate-45">
           <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
         </span>
       )}
@@ -55,9 +55,9 @@ export function MagneticButton({
         aria-hidden
         className="absolute inset-0 rounded-full"
         style={{
-          background: "linear-gradient(135deg,#ff6a00 0%,#ff9f45 100%)",
+          background: "linear-gradient(135deg,#DD4D06 0%,#ED7A36 100%)",
           boxShadow:
-            "0 10px 40px -10px rgba(255,106,0,0.6), 0 0 80px -20px rgba(255,106,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3)",
+            "0 10px 40px -10px rgba(221,77,6,0.6), 0 0 80px -20px rgba(221,77,6,0.4), inset 0 1px 0 rgba(255,255,255,0.3)",
         }}
       />
     ) : (

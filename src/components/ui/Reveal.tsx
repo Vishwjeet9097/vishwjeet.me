@@ -36,8 +36,8 @@ export function Reveal({
 
 export function SectionLabel({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <div id={id} className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-white/55">
-      <span className="h-px w-10 bg-gradient-to-r from-[#ff6a00] to-transparent" />
+    <div id={id} className="mb-6 flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.32em] text-white/55">
+      <span className="h-px w-10 bg-gradient-to-r from-[#DD4D06] to-transparent" />
       {children}
     </div>
   );

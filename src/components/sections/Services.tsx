@@ -31,7 +31,7 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="relative mx-auto max-w-7xl px-6 py-32 md:py-44">
+    <section id="services" className="relative mx-auto max-w-[90%] py-32 md:py-44">
       <SectionLabel>04 — Services</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">
@@ -56,15 +56,15 @@ export function Services() {
             <motion.div
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-sm transition-colors hover:border-[#ff6a00]/40"
+              className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-sm transition-colors hover:border-[#DD4D06]/40"
             >
               <span
                 aria-hidden
                 className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-                style={{ background: "radial-gradient(circle, rgba(255,106,0,0.35), transparent 65%)" }}
+                style={{ background: "radial-gradient(circle, rgba(221,77,6,0.35), transparent 65%)" }}
               />
               <div className="relative flex items-start justify-between gap-6">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#ff6a00]/30 bg-[#ff6a00]/10 text-[#ff8c42] transition-all group-hover:border-[#ff6a00]/60 group-hover:text-white">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#DD4D06]/30 bg-[#DD4D06]/10 text-[#ED7A36] transition-all group-hover:border-[#DD4D06]/60 group-hover:text-white">
                   <s.icon className="h-6 w-6" />
                 </div>
                 <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/70 transition-transform duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-black">
@@ -78,7 +78,7 @@ export function Services() {
               <ul className="mt-6 grid gap-2 border-t border-white/10 pt-5 sm:grid-cols-3">
                 {s.bullets.map((b) => (
                   <li key={b} className="flex items-center gap-2 text-[12px] text-white/65">
-                    <span className="h-1 w-1 rounded-full bg-[#ff6a00]" />
+                    <span className="h-1 w-1 rounded-full bg-[#DD4D06]" />
                     {b}
                   </li>
                 ))}

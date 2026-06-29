@@ -45,7 +45,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative mx-auto max-w-7xl px-6 py-32 md:py-44">
+    <section id="contact" className="relative mx-auto max-w-[90%] py-32 md:py-44">
       <SectionLabel>06 — Contact</SectionLabel>
 
       <div className="grid gap-14 lg:grid-cols-12">
@@ -70,7 +70,7 @@ export function Contact() {
           <Reveal delay={0.15}>
             <div className="mt-10 flex items-center gap-3 text-sm text-white/70">
               <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5">
-                <Mail className="h-4 w-4 text-[#ff8c42]" />
+                <Mail className="h-4 w-4 text-[#ED7A36]" />
               </span>
               <a href="mailto:hello@vishwjeet.dev" className="hover:text-white">
                 hello@vishwjeet.dev
@@ -80,7 +80,7 @@ export function Contact() {
           <Reveal delay={0.2}>
             <div className="mt-3 flex items-center gap-3 text-sm text-white/70">
               <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5">
-                <MapPin className="h-4 w-4 text-[#ff8c42]" />
+                <MapPin className="h-4 w-4 text-[#ED7A36]" />
               </span>
               India · Remote-first · Open worldwide
             </div>
@@ -98,7 +98,7 @@ export function Contact() {
                   rel="noreferrer"
                   animate={{ y: [0, -6, 0] }}
                   transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-                  className="group grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/75 backdrop-blur-md transition-colors hover:border-[#ff6a00]/60 hover:text-white"
+                  className="group grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/75 backdrop-blur-md transition-colors hover:border-[#DD4D06]/60 hover:text-white"
                 >
                   <s.icon className="h-4.5 w-4.5" />
                 </motion.a>
@@ -114,12 +114,12 @@ export function Contact() {
               <span
                 aria-hidden
                 className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(255,106,0,0.3), transparent 65%)" }}
+                style={{ background: "radial-gradient(circle, rgba(221,77,6,0.3), transparent 65%)" }}
               />
               <span
                 aria-hidden
                 className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(255,140,66,0.18), transparent 70%)" }}
+                style={{ background: "radial-gradient(circle, rgba(237,122,54,0.18), transparent 70%)" }}
               />
 
               <form noValidate onSubmit={onSubmit} className="relative grid gap-5">
@@ -129,14 +129,14 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
+                  <label className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
                     Budget (optional)
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {["< $5k", "$5k – $15k", "$15k – $40k", "$40k+"].map((b) => (
                       <label key={b} className="cursor-pointer">
                         <input type="radio" name="budget" value={b} className="peer sr-only" />
-                        <span className="inline-flex rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[12px] font-medium text-white/70 transition-all hover:border-white/25 peer-checked:border-[#ff6a00]/70 peer-checked:bg-[#ff6a00]/15 peer-checked:text-white">
+                        <span className="inline-flex rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[12px] font-medium text-white/70 transition-all hover:border-white/25 peer-checked:border-[#DD4D06]/70 peer-checked:bg-[#DD4D06]/15 peer-checked:text-white">
                           {b}
                         </span>
                       </label>
@@ -155,7 +155,7 @@ export function Contact() {
                 <div className="mt-2 flex items-center justify-between gap-4">
                   <p className="text-[11px] text-white/45" aria-live="polite">
                     {sent ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#ff8c42]">
+                      <span className="inline-flex items-center gap-1.5 text-[#ED7A36]">
                         <Check className="h-3.5 w-3.5" /> Sent — I'll reply within 48h.
                       </span>
                     ) : (
@@ -191,12 +191,12 @@ function Field({
   as?: "input" | "textarea";
 }) {
   const base =
-    "w-full rounded-2xl border bg-white/[0.03] px-4 py-3.5 text-sm text-white placeholder:text-white/35 outline-none transition-all focus:bg-white/[0.05] focus:ring-2 focus:ring-[#ff6a00]/40";
-  const border = error ? "border-red-400/60" : "border-white/10 focus:border-[#ff6a00]/60";
+    "w-full rounded-2xl border bg-white/[0.03] px-4 py-3.5 text-sm text-white placeholder:text-white/35 outline-none transition-all focus:bg-white/[0.05] focus:ring-2 focus:ring-[#DD4D06]/40";
+  const border = error ? "border-red-400/60" : "border-white/10 focus:border-[#DD4D06]/60";
   const errId = `${name}-err`;
   return (
     <div>
-      <label htmlFor={name} className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
+      <label htmlFor={name} className="mb-2 block font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
         {label}
       </label>
       {as === "textarea" ? (

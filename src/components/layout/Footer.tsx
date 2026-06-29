@@ -1,9 +1,9 @@
 export function Footer() {
   return (
     <footer className="relative z-10 mt-32 border-t border-white/5 px-6 py-12 md:px-10 lg:px-20">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div className="mx-auto flex max-w-[90%] flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#ff6a00] to-[#ff9f45] text-xs font-black text-black">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#DD4D06] to-[#ED7A36] text-xs font-black text-black">
             VK
           </span>
           <div className="leading-tight">

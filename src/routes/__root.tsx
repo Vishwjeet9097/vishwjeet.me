@@ -96,6 +96,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "preconnect",
+        href: "https://db.onlinewebfonts.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://api.fontshare.com",
+      },
+      {
+        rel: "preconnect",
         href: "https://fonts.googleapis.com",
       },
       {
@@ -105,7 +113,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap",
+        href: "https://db.onlinewebfonts.com/c/0d7c90bf2d5c8dcc4fa27a5ba6cbad81?family=Mango+Grotesque",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
       },
       {
         rel: "stylesheet",

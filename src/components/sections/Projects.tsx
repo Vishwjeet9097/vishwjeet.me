@@ -31,7 +31,7 @@ const projects: Project[] = [
     demo: "#",
     github: "#",
     size: "lg",
-    hue: "from-[#ff6a00]/30 via-[#ff3d00]/10",
+    hue: "from-[#DD4D06]/30 via-[#ff3d00]/10",
     visual: "monkey",
   },
   {
@@ -47,7 +47,7 @@ const projects: Project[] = [
     demo: "#",
     github: "#",
     size: "md",
-    hue: "from-emerald-500/20 via-[#ff6a00]/10",
+    hue: "from-emerald-500/20 via-[#DD4D06]/10",
     visual: "plant",
   },
   {
@@ -62,7 +62,7 @@ const projects: Project[] = [
     ],
     demo: "#",
     size: "md",
-    hue: "from-sky-500/20 via-[#ff6a00]/10",
+    hue: "from-sky-500/20 via-[#DD4D06]/10",
     visual: "abstract1",
   },
   {
@@ -78,7 +78,7 @@ const projects: Project[] = [
     demo: "#",
     github: "#",
     size: "sm",
-    hue: "from-violet-500/20 via-[#ff6a00]/10",
+    hue: "from-violet-500/20 via-[#DD4D06]/10",
     visual: "abstract2",
   },
   {
@@ -93,7 +93,7 @@ const projects: Project[] = [
     ],
     github: "#",
     size: "sm",
-    hue: "from-pink-500/15 via-[#ff6a00]/10",
+    hue: "from-pink-500/15 via-[#DD4D06]/10",
     visual: "abstract2",
   },
 ];
@@ -106,7 +106,7 @@ function Visual({ kind, hue }: { kind: Project["visual"]; hue: string }) {
         className="absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 30% 20%, rgba(255,106,0,0.25), transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,140,66,0.15), transparent 55%)",
+            "radial-gradient(circle at 30% 20%, rgba(221,77,6,0.25), transparent 50%), radial-gradient(circle at 80% 80%, rgba(237,122,54,0.15), transparent 55%)",
         }}
       />
       <svg className="absolute inset-0 h-full w-full opacity-[0.08]" aria-hidden>
@@ -151,14 +151,14 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
         my.set(0);
       }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 1200 }}
-      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-colors hover:border-[#ff6a00]/40 ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-sm transition-colors hover:border-[#DD4D06]/40 ${className}`}
     >
       {/* Media */}
       <div className="relative h-48 w-full overflow-hidden md:h-56">
         <Visual kind={p.visual} hue={p.hue} />
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff6a00]/60 bg-black/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur md:block"
+          className="pointer-events-none absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#DD4D06]/60 bg-black/70 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur md:block"
           animate={{
             opacity: hovered ? 1 : 0,
             scale: hovered ? 1 : 0.7,
@@ -173,7 +173,7 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
 
       {/* Body */}
       <div className="relative p-6 md:p-7">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ff8c42]">{p.tag}</p>
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ED7A36]">{p.tag}</p>
         <div className="mt-3 flex items-start justify-between gap-4">
           <h3 className="font-display text-2xl font-bold tracking-tight md:text-[26px]">{p.title}</h3>
           <div className="flex gap-2">
@@ -181,7 +181,7 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
               <a
                 href={p.github}
                 aria-label={`${p.title} source on GitHub`}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-[#ff6a00]/60 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-[#DD4D06]/60 hover:text-white"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -190,7 +190,7 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
               <a
                 href={p.demo}
                 aria-label={`${p.title} live demo`}
-                className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#ff6a00] to-[#ff9f45] text-black transition-transform hover:rotate-45"
+                className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#DD4D06] to-[#ED7A36] text-black transition-transform hover:rotate-45"
               >
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
               </a>
@@ -211,8 +211,8 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
         <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
           {p.metrics.map((m) => (
             <div key={m.label}>
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-white/45">
-                <m.icon className="h-3 w-3 text-[#ff8c42]" /> {m.label}
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-white/45">
+                <m.icon className="h-3 w-3 text-[#ED7A36]" /> {m.label}
               </div>
               <p className="mt-1 font-display text-lg font-bold tracking-tight">{m.value}</p>
             </div>
@@ -225,7 +225,7 @@ function ProjectCard({ p, className = "" }: { p: Project; className?: string }) 
 
 export function Projects() {
   return (
-    <section id="projects" className="relative mx-auto max-w-7xl px-6 py-32 md:py-44">
+    <section id="projects" className="relative mx-auto max-w-[90%] py-32 md:py-44">
       <SectionLabel>03 — Selected Work</SectionLabel>
 
       <div className="grid items-end gap-10 md:grid-cols-2">

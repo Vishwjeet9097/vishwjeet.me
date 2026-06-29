@@ -35,12 +35,12 @@ export function GlassNav() {
           paddingLeft: scrolled ? "0.75rem" : "1.25rem",
           paddingRight: scrolled ? "0.5rem" : "0.75rem",
           boxShadow: scrolled
-            ? "0 10px 40px -20px rgba(255,106,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08)"
+            ? "0 10px 40px -20px rgba(221,77,6,0.35), inset 0 1px 0 rgba(255,255,255,0.08)"
             : "inset 0 1px 0 rgba(255,255,255,0.06)",
         }}
       >
         <a href="#top" className="flex items-center gap-2 pl-2">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#ff6a00] to-[#ff9f45] text-[11px] font-black text-black">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#DD4D06] to-[#ED7A36] text-[11px] font-black text-black">
             VK
           </span>
           <span className="hidden font-display text-sm font-bold tracking-tight md:inline">

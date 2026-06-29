@@ -64,14 +64,14 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-7xl px-6 py-32 md:py-44">
+    <section id="about" className="relative mx-auto max-w-[90%] py-32 md:py-44">
       <SectionLabel>01 — About</SectionLabel>
 
       {/* Split editorial */}
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#ff8c42]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#ED7A36]">
               Software Engineer · India
             </p>
           </Reveal>
@@ -83,7 +83,7 @@ export function About() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-8 h-px w-24 bg-gradient-to-r from-[#ff6a00] to-transparent" />
+            <div className="mt-8 h-px w-24 bg-gradient-to-r from-[#DD4D06] to-transparent" />
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-md text-[15px] leading-relaxed text-white/65">
@@ -107,16 +107,16 @@ export function About() {
               <div
                 aria-hidden
                 className="pointer-events-none absolute -right-32 -top-32 h-64 w-64 rounded-full"
-                style={{ background: "radial-gradient(circle, rgba(255,106,0,0.25), transparent 70%)" }}
+                style={{ background: "radial-gradient(circle, rgba(221,77,6,0.25), transparent 70%)" }}
               />
               <p className="font-display text-2xl font-medium leading-snug text-white/90 md:text-[28px]">
                 "I treat every system as a long-lived organism. Code that's
-                <span className="text-[#ff8c42]"> easy to delete</span>,
-                interfaces that <span className="text-[#ff8c42]">forgive humans</span>,
-                and architectures that <span className="text-[#ff8c42]">survive Mondays</span>."
+                <span className="text-[#ED7A36]"> easy to delete</span>,
+                interfaces that <span className="text-[#ED7A36]">forgive humans</span>,
+                and architectures that <span className="text-[#ED7A36]">survive Mondays</span>."
               </p>
               <div className="mt-8 flex items-center gap-3">
-                <span className="h-8 w-8 rounded-full bg-gradient-to-br from-[#ff6a00] to-[#ff9f45]" />
+                <span className="h-8 w-8 rounded-full bg-gradient-to-br from-[#DD4D06] to-[#ED7A36]" />
                 <div>
                   <p className="text-sm font-semibold">Vishwjeet Kumar</p>
                   <p className="text-xs text-white/50">MCA · Software Engineer</p>
@@ -129,15 +129,15 @@ export function About() {
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={0.1 + i * 0.05}>
-                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-500 hover:border-[#ff6a00]/40 hover:bg-white/[0.04]">
+                <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-500 hover:border-[#DD4D06]/40 hover:bg-white/[0.04]">
                   <p className="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">
                     <Counter value={s.value} suffix={s.suffix} />
                   </p>
-                  <p className="mt-2 text-[11px] uppercase tracking-wider text-white/55">{s.label}</p>
+                  <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-white/55">{s.label}</p>
                   <span
                     aria-hidden
                     className="pointer-events-none absolute -bottom-10 -right-10 h-24 w-24 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    style={{ background: "radial-gradient(circle, rgba(255,106,0,0.3), transparent 70%)" }}
+                    style={{ background: "radial-gradient(circle, rgba(221,77,6,0.3), transparent 70%)" }}
                   />
                 </div>
               </Reveal>
@@ -155,14 +155,14 @@ export function About() {
               transition={{ type: "spring", stiffness: 200, damping: 20 }}
               className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-sm"
             >
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl border border-[#ff6a00]/30 bg-[#ff6a00]/10 text-[#ff8c42] transition-colors group-hover:border-[#ff6a00]/60">
+              <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl border border-[#DD4D06]/30 bg-[#DD4D06]/10 text-[#ED7A36] transition-colors group-hover:border-[#DD4D06]/60">
                 <p.icon className="h-5 w-5" />
               </div>
               <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
               <p className="mt-2 text-[13px] leading-relaxed text-white/60">{p.body}</p>
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff6a00]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DD4D06]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
             </motion.div>
           </Reveal>

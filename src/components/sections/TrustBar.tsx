@@ -32,14 +32,14 @@ export function TrustBar() {
                   className="flex items-center gap-8 px-8 font-display text-[14px] font-bold uppercase tracking-[0.22em] text-white/40 md:text-[15px]"
                 >
                   <span>{it}</span>
-                  <Sparkles className="h-3.5 w-3.5 text-[#ff6a00]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#DD4D06]" />
                 </span>
               ))}
             </div>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-[#090909] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-[#090909] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-[#120800] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-[#120800] to-transparent" />
       </div>
     </section>
   );
