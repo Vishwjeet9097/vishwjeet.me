@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -37,31 +38,33 @@ export function GlassNav() {
             : "inset 0 1px 0 rgba(255,255,255,0.06)",
         }}
       >
-        <a href="#top" className="flex items-center gap-2 pl-2">
+        <Link to="/" className="flex items-center gap-2 pl-2">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#DD4D06] to-[#ED7A36] text-[11px] font-black text-black">
             VK
           </span>
           <span className="hidden font-display text-sm font-bold tracking-tight md:inline">
             VISHWJEET
           </span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <li key={l.label}>
-              <a
-                href={l.href}
+              <Link
+                to={l.href}
                 className="relative inline-flex items-center rounded-full px-4 py-2 text-[13px] font-medium text-white/70 transition-colors hover:text-white"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
-        <MagneticButton href="#contact" className="!py-2.5 !px-5 !text-[13px]">
-          Let's Build
-        </MagneticButton>
+        <Link to="/contact">
+          <MagneticButton className="!py-2.5 !px-5 !text-[13px]">
+            Let's Build
+          </MagneticButton>
+        </Link>
       </nav>
     </motion.header>
   );
