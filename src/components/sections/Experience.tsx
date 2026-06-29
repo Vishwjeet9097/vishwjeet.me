@@ -5,46 +5,60 @@ import { Plus, MapPin, Calendar } from "lucide-react";
 
 const roles = [
   {
-    company: "Simpliaxis",
+    company: "National E-Governance Division (DIC)",
     role: "Software Engineer",
-    period: "2024 — Present",
-    location: "Remote · India",
+    period: "Jun 2025 — Present",
+    location: "New Delhi",
     blurb:
-      "Architecting and shipping training-platform experiences with React, Next.js and Laravel. Performance-first frontends and resilient APIs serving a global learner base.",
+      "Spearheaded the development of web applications using microservices architecture. Managed frontend and backend systems, focusing on performance optimization. Collaborated in an Agile environment, designing RESTful APIs.",
     achievements: [
-      "Led a Next.js migration that cut LCP by 48% on the marketing surface",
-      "Built a typed component system reused across 6 product squads",
-      "Owned billing & checkout reliability — pushed conversion +12%",
+      "Developed web applications using microservices architecture",
+      "Managed frontend and backend systems, focusing on performance",
+      "Designed RESTful APIs in an Agile environment",
     ],
-    stack: ["Next.js", "React", "Laravel", "MySQL", "Tailwind"],
+    stack: ["Angular", "Ionic", "Microservices", "REST APIs"],
   },
   {
-    company: "Volmint Technologies",
-    role: "Full Stack Developer",
-    period: "2023 — 2024",
+    company: "Simpliaxis Pvt. Ltd",
+    role: "Full-Stack Developer",
+    period: "Feb 2024 — Jan 2025",
+    location: "Remote",
+    blurb:
+      "Engineered university management systems covering registration, exams, and course management. Implemented role-based access controls for enhanced security.",
+    achievements: [
+      "Engineered comprehensive university management systems",
+      "Implemented role-based access controls",
+      "Covered registration, exams, and course management modules",
+    ],
+    stack: ["Agile", "Role-based Access"],
+  },
+  {
+    company: "Volmint Technology",
+    role: "Full-Stack Developer",
+    period: "Dec 2022 — Jan 2023",
     location: "Delhi NCR",
     blurb:
-      "Built government-grade web platforms with strict compliance, audit trails, and accessibility. Delivered tooling that public-sector teams use daily.",
+      "Engineered university management systems covering registration, exams, and course management. Managed backend development and implemented role-based access controls for enhanced security. Embraced Agile methodologies to optimize project management.",
     achievements: [
-      "Shipped a multi-tenant gov platform handling 30k+ daily citizens",
-      "Designed RBAC + audit log primitives reused across 4 services",
-      "Wrote the team's API style guide adopted as the engineering standard",
+      "Managed backend development for scale and reliability",
+      "Implemented role-based access controls for enhanced security",
+      "Embraced Agile methodologies to optimize project management",
     ],
-    stack: ["Laravel", "Vue.js", "PostgreSQL", "Redis", "Docker"],
+    stack: ["Agile", "Role-based Access"],
   },
   {
-    company: "Globussoft Technologies",
-    role: "Web Developer",
-    period: "2022 — 2023",
+    company: "Globussoft Pvt. Ltd",
+    role: "Software Developer",
+    period: "Sep 2021 — Oct 2022",
     location: "Bengaluru",
     blurb:
-      "Crafted e-commerce experiences for D2C brands — from headless storefronts to checkout flows that respected the brand and the engineer behind it.",
+      "Contributed to the development of client-facing applications with a focus on responsive design and user accessibility. Assisted in building and maintaining REST APIs and supported Docker-based deployments with CI/CD configurations.",
     achievements: [
-      "Re-platformed a flagship store to a headless React stack",
-      "Reduced page-weight by 62% with image and route-level code-splitting",
-      "Built a reusable CMS-driven section system for the brand team",
+      "Contributed to client-facing applications with focus on responsive design",
+      "Assisted in building and maintaining robust REST APIs",
+      "Supported Docker-based deployments with CI/CD configurations",
     ],
-    stack: ["React", "Node.js", "MongoDB", "GraphQL", "Stripe"],
+    stack: ["REST APIs", "Docker", "CI/CD"],
   },
 ];
 
@@ -167,7 +181,7 @@ export function Experience() {
 
         <Reveal delay={0.2}>
           <div className="mt-10 flex items-center gap-3 pl-12 text-xs text-white/40 md:justify-center md:pl-0">
-            <Calendar className="h-3.5 w-3.5" /> 2022 — Today · And still shipping.
+            <Calendar className="h-3.5 w-3.5" /> 2021 — Today · And still shipping.
           </div>
         </Reveal>
       </div>

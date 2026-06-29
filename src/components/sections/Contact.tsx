@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { z } from "zod";
 import { Reveal, SectionLabel } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Github, Linkedin, Mail, Twitter, MapPin, Check } from "lucide-react";
+import { Github, Linkedin, Mail, Twitter, MapPin, Check, Phone } from "lucide-react";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Please share your name").max(100),
@@ -15,10 +15,10 @@ const schema = z.object({
 type Errors = Partial<Record<keyof z.infer<typeof schema>, string>>;
 
 const socials = [
-  { icon: Github, label: "GitHub", href: "https://github.com" },
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com" },
+  { icon: Github, label: "GitHub", href: "https://github.com/vishwjeet9097" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/vishwjeet-kumar-5848711b9/" },
   { icon: Twitter, label: "Twitter", href: "https://twitter.com" },
-  { icon: Mail, label: "Email", href: "mailto:hello@vishwjeet.dev" },
+  { icon: Mail, label: "Email", href: "mailto:info.vishwjeetkumar@gmail.com" },
 ];
 
 export function Contact() {
@@ -72,8 +72,8 @@ export function Contact() {
               <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5">
                 <Mail className="h-4 w-4 text-[#ED7A36]" />
               </span>
-              <a href="mailto:hello@vishwjeet.dev" className="hover:text-white">
-                hello@vishwjeet.dev
+              <a href="mailto:info.vishwjeetkumar@gmail.com" className="hover:text-white">
+                info.vishwjeetkumar@gmail.com
               </a>
             </div>
           </Reveal>
@@ -83,6 +83,14 @@ export function Contact() {
                 <MapPin className="h-4 w-4 text-[#ED7A36]" />
               </span>
               India · Remote-first · Open worldwide
+            </div>
+          </Reveal>
+          <Reveal delay={0.22}>
+            <div className="mt-3 flex items-center gap-3 text-sm text-white/70">
+              <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5">
+                <Phone className="h-4 w-4 text-[#ED7A36]" />
+              </span>
+              +91 9097490427
             </div>
           </Reveal>
 

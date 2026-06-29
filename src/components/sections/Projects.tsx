@@ -18,82 +18,63 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "Angel Monkey",
-    tag: "Web App · 2024",
+    title: "Angel Monkey Ecommerce",
+    tag: "E-Commerce",
     blurb:
-      "A playful, full-stack experience platform with real-time interactions, gamified rewards, and a buttery-smooth animated UI.",
-    stack: ["Next.js", "Node", "Postgres", "WebSocket"],
+      "Developed a comprehensive eCommerce platform using Next.js, Laravel, and MySQL, delivering a seamless shopping experience.",
+    stack: ["Next.js", "Laravel", "MySQL", "AWS S3"],
     metrics: [
-      { icon: Users, label: "Active users", value: "12k+" },
-      { icon: Zap, label: "Avg response", value: "84ms" },
-      { icon: Star, label: "User rating", value: "4.8" },
+      { icon: Zap, label: "Secure Transactions", value: "SSL" },
+      { icon: Users, label: "Admin Dashboard", value: "Role-based" },
     ],
-    demo: "#",
-    github: "#",
+    demo: "https://angelmonkey.in/",
     size: "lg",
     hue: "from-[#DD4D06]/30 via-[#ff3d00]/10",
     visual: "monkey",
   },
   {
-    title: "Plantation at Home",
-    tag: "E-commerce · 2024",
+    title: "The Bodhi Films",
+    tag: "CRM & Dynamic Web",
     blurb:
-      "D2C plant marketplace with subscription care plans, AR plant preview, and a beautifully calm checkout.",
-    stack: ["React", "Laravel", "Stripe", "Tailwind"],
+      "A completely dynamic production house website integrated with a powerful CRM panel for comprehensive content monitoring.",
+    stack: ["React", "Tailwind", "Laravel", "MySQL"],
     metrics: [
-      { icon: Users, label: "Orders/mo", value: "2.4k" },
-      { icon: Zap, label: "LCP", value: "1.1s" },
+      { icon: Users, label: "CRM Panel", value: "Custom" },
+      { icon: Zap, label: "Dynamic Content", value: "Real-time" },
     ],
-    demo: "#",
-    github: "#",
+    demo: "https://thebodhifilms.in/",
     size: "md",
-    hue: "from-emerald-500/20 via-[#DD4D06]/10",
-    visual: "plant",
-  },
-  {
-    title: "GovDesk Portal",
-    tag: "Government · 2023",
-    blurb:
-      "Citizen service portal with RBAC, audit trails, and a multilingual interface used across 12 districts.",
-    stack: ["Laravel", "Vue", "PostgreSQL"],
-    metrics: [
-      { icon: Users, label: "Daily users", value: "30k" },
-      { icon: Zap, label: "Uptime", value: "99.97%" },
-    ],
-    demo: "#",
-    size: "md",
-    hue: "from-sky-500/20 via-[#DD4D06]/10",
+    hue: "from-blue-500/20 via-[#DD4D06]/10",
     visual: "abstract1",
   },
   {
-    title: "Simpliaxis LMS",
-    tag: "EdTech · 2024",
+    title: "Plantation At Home",
+    tag: "E-Commerce",
     blurb:
-      "Type-safe learning platform with live cohorts, certifications, and a global checkout.",
-    stack: ["Next.js", "tRPC", "Prisma"],
+      "Comprehensive online nursery plant selling platform utilizing Angular, SCSS, and a Laravel REST API.",
+    stack: ["Angular", "Laravel", "MySQL", "Bootstrap"],
     metrics: [
-      { icon: Star, label: "NPS", value: "72" },
-      { icon: Zap, label: "TTI", value: "1.4s" },
+      { icon: Zap, label: "REST API", value: "Scalable" },
+      { icon: Star, label: "Responsive", value: "100%" },
     ],
     demo: "#",
-    github: "#",
-    size: "sm",
-    hue: "from-violet-500/20 via-[#DD4D06]/10",
-    visual: "abstract2",
+    size: "md",
+    hue: "from-green-500/20 via-[#DD4D06]/10",
+    visual: "plant",
   },
   {
-    title: "Headless Storefront Kit",
-    tag: "Open Source · 2023",
+    title: "Tripatakaland Travels",
+    tag: "Travel Agency",
     blurb:
-      "A composable starter for headless commerce — Shopify, Stripe, and a CMS-agnostic content layer.",
-    stack: ["React", "Node", "GraphQL"],
+      "Dynamic and responsive travel interface with Angular and Tailwind CSS for seamless package browsing.",
+    stack: ["Angular", "Laravel", "Tailwind"],
     metrics: [
-      { icon: Star, label: "GitHub stars", value: "1.2k" },
-      { icon: Users, label: "Forks", value: "180" },
+      { icon: Star, label: "Packages", value: "Dynamic" },
+      { icon: Users, label: "Access", value: "Role-based" },
     ],
-    github: "#",
+    demo: "#",
     size: "sm",
-    hue: "from-pink-500/15 via-[#DD4D06]/10",
+    hue: "from-violet-500/20 via-[#DD4D06]/10",
     visual: "abstract2",
   },
 ];
@@ -247,9 +228,8 @@ export function Projects() {
       <div className="mt-16 grid auto-rows-auto gap-5 md:grid-cols-6">
         <Reveal className="md:col-span-4"><ProjectCard p={projects[0]} /></Reveal>
         <Reveal delay={0.05} className="md:col-span-2"><ProjectCard p={projects[1]} /></Reveal>
-        <Reveal delay={0.1} className="md:col-span-2"><ProjectCard p={projects[2]} /></Reveal>
-        <Reveal delay={0.15} className="md:col-span-2"><ProjectCard p={projects[3]} /></Reveal>
-        <Reveal delay={0.2} className="md:col-span-2"><ProjectCard p={projects[4]} /></Reveal>
+        <Reveal delay={0.1} className="md:col-span-3"><ProjectCard p={projects[2]} /></Reveal>
+        <Reveal delay={0.15} className="md:col-span-3"><ProjectCard p={projects[3]} /></Reveal>
       </div>
     </section>
   );

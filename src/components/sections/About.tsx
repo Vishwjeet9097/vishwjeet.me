@@ -4,10 +4,10 @@ import { Reveal, SectionLabel } from "@/components/ui/Reveal";
 import { Code2, Rocket, Sparkles, ShieldCheck } from "lucide-react";
 
 const stats = [
-  { value: 4, suffix: "+", label: "Years shipping production systems" },
-  { value: 15, suffix: "+", label: "Enterprise & gov-grade projects" },
-  { value: 30, suffix: "k+", label: "Daily users served at peak" },
-  { value: 99.9, suffix: "%", label: "Uptime across critical services" },
+  { value: 5, suffix: "+", label: "Years experience" },
+  { value: 20, suffix: "+", label: "Projects delivered" },
+  { value: 99, suffix: "%", label: "Client satisfaction" },
+  { value: 100, suffix: "%", label: "Remote work style" },
 ];
 
 const pillars = [
@@ -86,17 +86,13 @@ export function About() {
             <div className="mt-8 h-px w-24 bg-gradient-to-r from-[#DD4D06] to-transparent" />
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="mt-8 max-w-md text-[15px] leading-relaxed text-white/65">
-              I'm a full-stack engineer obsessed with the unglamorous craft —
-              the indexes, the error boundaries, the empty states. The work
-              that nobody notices until it isn't there.
+            <p className="mt-8 max-w-md text-[15px] leading-relaxed text-foreground/65">
+              Dedicated software engineer with a solid background in developing reliable, high-performance systems. Skilled at solving complex technical problems and creating innovative solutions that drive business growth.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
-              Currently shipping at Simpliaxis. Previously building
-              government-scale platforms at Volmint and e-commerce systems at
-              Globussoft.
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-foreground/65">
+              Specialized in Next.js, Tailwind CSS, Laravel & microservices. Currently shipping at National E-Governance Division (DIC). Previously built government-scale platforms at Volmint and e-commerce systems at Globussoft.
             </p>
           </Reveal>
         </div>

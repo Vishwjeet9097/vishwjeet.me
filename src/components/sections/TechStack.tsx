@@ -4,19 +4,19 @@ import { Reveal, SectionLabel } from "@/components/ui/Reveal";
 const groups = [
   {
     label: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind", "Framer Motion", "Vue.js"],
+    items: ["React", "Angular", "Next.js", "Bootstrap", "Tailwind", "TypeScript", "JavaScript"],
   },
   {
     label: "Backend",
-    items: ["Node.js", "Laravel", "Express", "tRPC", "GraphQL", "REST"],
+    items: ["PHP", "Laravel", "Java", "Spring Boot", "REST APIs"],
   },
   {
     label: "Data & Infra",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Docker", "AWS"],
+    items: ["MySQL", "Docker", "AWS"],
   },
   {
     label: "Tooling",
-    items: ["Git", "Vite", "Vitest", "Playwright", "Figma", "Linear"],
+    items: ["GIT", "Bitbucket", "Agile", "CI/CD"],
   },
 ];
 
