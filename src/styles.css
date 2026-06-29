@@ -68,6 +68,7 @@
   --color-text-muted: var(--text-muted);
   --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "DM Serif Display", "Georgia", serif;
 }
 
 :root {
@@ -172,6 +173,11 @@
 @utility font-display {
   font-family: var(--font-display);
   letter-spacing: -0.04em;
+}
+
+@utility font-hero {
+  font-family: var(--font-hero);
+  letter-spacing: -0.03em;
 }
 
 @utility text-gradient-accent {
