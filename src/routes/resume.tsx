@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import {
@@ -31,6 +31,7 @@ export const Route = createFileRoute('/resume')({
 });
 
 function ResumePage() {
+    const [showAllProjects, setShowAllProjects] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -225,10 +226,23 @@ function ResumePage() {
                             rotateZ,
                             scale,
                         }}
-                        className="relative bg-surface backdrop-blur-xl rounded-xl md:rounded-2xl shadow-2xl shadow-primary/5 border border-white/10 overflow-hidden"
+                        className="relative bg-surface backdrop-blur-xl rounded-xl md:rounded-2xl shadow-2xl shadow-primary/5 border border-white/5 overflow-hidden group"
                     >
+                        {/* Animated Glowing Border using CSS Mask */}
+                        <div
+                            className="absolute inset-0 rounded-xl md:rounded-2xl pointer-events-none z-20 overflow-hidden"
+                            style={{
+                                padding: '1.5px', // Thickness of the border glow
+                                WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                                WebkitMaskComposite: 'xor',
+                                maskComposite: 'exclude',
+                            }}
+                        >
+                            <div className="absolute inset-[-100%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#DD4D06_50%,transparent_100%)] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+                        </div>
+
                         {/* Resume Content */}
-                        <div className="p-4 sm:p-6 md:p-8 lg:p-12">
+                        <div className="relative z-10 p-4 sm:p-6 md:p-8 lg:p-12">
 
                             {/* Header */}
                             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 md:mb-8 pb-4 md:pb-6 border-b border-white/10">
@@ -353,15 +367,15 @@ function ResumePage() {
                                     <ExperienceItem
                                         title="Full-Stack Developer"
                                         company="Volmint Technology"
-                                        period="Dec 2022 - Jan 2024"
-                                        description="Engineered university management systems covering registration, exams, and course management. Implemented role-based access controls for enhanced security."
+                                        period="Dec 2022 - Jan 2023"
+                                        description="Engineered university management systems covering registration, exams, and course management. Managed backend development and implemented role-based access controls for enhanced security. Embraced Agile methodologies to optimize project management."
                                         highlights={["University Management System", "Role-based Access", "Agile Methodologies"]}
                                     />
                                     <ExperienceItem
                                         title="Software Developer"
                                         company="Globussoft Pvt. Ltd"
                                         period="Sep 2021 - Oct 2022"
-                                        description="Contributed to client-facing applications with responsive design. Built REST APIs and supported Docker-based deployments with CI/CD configurations."
+                                        description="Contributed to the development of client-facing applications with a focus on responsive design and user accessibility. Assisted in building and maintaining REST APIs and supported Docker-based deployments with CI/CD configurations."
                                         highlights={["REST APIs", "Docker", "CI/CD"]}
                                     />
                                 </div>
@@ -389,7 +403,7 @@ function ResumePage() {
                         </div>
 
                         {/* Gradient Overlay for depth */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/20 pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/20 pointer-events-none z-10" />
                     </motion.div>
 
                     {/* Floating Annotations */}
@@ -415,34 +429,40 @@ function ResumePage() {
                         </motion.div>
                     ))}
 
-                    {/* Match Score Badge - Freelance Ready */}
+                    {/* Premium Quality Badge */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 1.2 }}
-                        className="absolute -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] md:w-auto"
+                        className="absolute -bottom-6 md:-bottom-8 left-1/2 -translate-x-1/2 z-30"
                     >
-                        <div className="px-4 md:px-6 py-2 md:py-3 rounded-full bg-gradient-to-r from-green-500/20 to-primary/20 backdrop-blur-xl border border-green-500/30 shadow-xl">
-                            <div className="flex items-center gap-2 md:gap-3 justify-center">
-                                <div className="relative">
-                                    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border-3 md:border-4 border-green-500/30 flex items-center justify-center">
-                                        <span className="text-lg md:text-xl font-bold text-green-400">90</span>
+                        <div className="relative group cursor-pointer transition-transform duration-300 hover:scale-[1.02]">
+                            {/* Hover Glow Behind */}
+                            <div className="absolute -inset-2 bg-gradient-to-r from-primary/30 to-primary/0 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                            {/* Glass Pill */}
+                            <div className="relative flex items-center gap-3 md:gap-4 px-5 md:px-6 py-2.5 md:py-3 rounded-full bg-[#120800]/80 backdrop-blur-2xl border border-white/10 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.5)]">
+
+                                {/* Animated Shield Icon */}
+                                <div className="relative flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full border border-white/5 bg-black overflow-hidden flex-shrink-0 shadow-[0_0_15px_rgba(221,77,6,0.2)] group-hover:shadow-[0_0_20px_rgba(221,77,6,0.4)] transition-shadow duration-500">
+                                    {/* Rotating gradient border effect */}
+                                    <div className="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#DD4D06_50%,transparent_100%)] opacity-70" />
+                                    {/* Inner circle to mask center */}
+                                    <div className="absolute inset-[1.5px] bg-[#120800] rounded-full flex items-center justify-center">
+                                        <Shield size={14} className="text-primary md:w-4 md:h-4" />
                                     </div>
-                                    <motion.div
-                                        className="absolute inset-0 rounded-full border-3 md:border-4 border-green-500"
-                                        style={{
-                                            clipPath: 'polygon(0 0, 100% 0, 100% 90%, 0 90%)',
-                                        }}
-                                        initial={{ rotate: -90 }}
-                                        animate={{ rotate: 270 }}
-                                        transition={{ duration: 1.5, delay: 1.5 }}
-                                    />
                                 </div>
-                                <div className="flex-1 min-w-0">
-                                    <div className="text-xs md:text-sm font-bold text-white">Available Now</div>
-                                    <div className="text-[10px] md:text-xs text-text-muted">for freelance work</div>
+
+                                {/* Typography */}
+                                <div className="flex flex-col pr-2 md:pr-4">
+                                    <span className="text-xs md:text-sm font-bold text-white tracking-wide">
+                                        Premium Quality
+                                    </span>
+                                    <span className="text-[9px] md:text-[10px] text-text-muted font-mono tracking-widest uppercase mt-0.5">
+                                        Guaranteed Delivery
+                                    </span>
                                 </div>
-                                <CheckCircle size={16} className="text-green-400 md:w-5 md:h-5 flex-shrink-0" />
+
                             </div>
                         </div>
                     </motion.div>
@@ -474,116 +494,201 @@ function ResumePage() {
                         </h2>
                     </motion.div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 relative z-10">
                         {/* Angel Monkey Project */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.1 }}
-                            className="group relative p-4 sm:p-6 md:p-8 rounded-xl md:rounded-2xl bg-surface/50 border border-white/10 hover:border-primary/30 transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(0,240,255,0.3)]"
+                            className="group relative p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[32px] bg-[#0a0500]/60 backdrop-blur-xl border border-white/5 hover:border-primary/30 transition-all duration-700 overflow-hidden cursor-pointer"
                         >
-                            <div>
-                                <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1 rounded-full bg-primary/10 border border-primary/20 mb-3 md:mb-4">
-                                    <Sparkles size={10} className="text-primary md:w-3 md:h-3" />
-                                    <span className="text-[10px] md:text-xs text-primary font-semibold">E-Commerce</span>
+                            {/* Hover inner glow */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                            <div className="relative z-10">
+                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-6 transition-transform duration-500 group-hover:-translate-y-1">
+                                    <Sparkles size={12} className="text-primary md:w-4 md:h-4" />
+                                    <span className="text-[10px] md:text-xs text-primary font-mono tracking-widest uppercase">E-Commerce</span>
                                 </div>
-                                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 md:mb-3">Angel Monkey Ecommerce</h3>
-                                <p className="text-xs md:text-sm text-text-muted leading-relaxed mb-3 md:mb-4">
-                                    Comprehensive eCommerce platform using Next.js, Laravel, and MySQL with AWS S3 integration.
-                                    Features robust authentication, payment gateways, and admin dashboard.
-                                </p>
-                                <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
+                                <h3 className="text-2xl md:text-3xl font-hero font-bold text-white mb-4 group-hover:text-primary transition-colors duration-500">Angel Monkey Ecommerce</h3>
+                                <div className="text-sm md:text-base text-text-muted leading-relaxed mb-8 space-y-4">
+                                    <p>Developed a comprehensive eCommerce platform using Next.js, Laravel, and MySQL, focusing on delivering a seamless shopping experience with cutting-edge web technologies.</p>
+                                    <ul className="list-disc pl-4 space-y-2">
+                                        <li><strong className="text-white/90 font-medium">Backend Development:</strong> Implemented robust Laravel APIs for secure user authentication, product management, and order processing. Integrated AWS S3 bucket for efficient image storage.</li>
+                                        <li><strong className="text-white/90 font-medium">Frontend Development:</strong> Designed a responsive user interface with Next.js and Tailwind CSS for an intuitive shopping experience across devices.</li>
+                                        <li><strong className="text-white/90 font-medium">Feature Integration:</strong> Added functionalities such as user account management, product search, and payment gateways with role-based access controls.</li>
+                                        <li><strong className="text-white/90 font-medium">Performance:</strong> Applied caching and database indexing strategies to enhance application speed and scalability alongside a comprehensive admin dashboard.</li>
+                                    </ul>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mb-8">
                                     {['Next.js', 'Laravel', 'MySQL', 'AWS S3', 'Tailwind'].map((tech) => (
-                                        <span key={tech} className="px-2 py-0.5 md:py-1 bg-white/5 text-text-muted text-[10px] md:text-xs rounded">
+                                        <span key={tech} className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] md:text-xs font-mono tracking-wide rounded-md">
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
-                                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs md:text-sm text-text-muted">
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">Secure Transactions</span>
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs md:text-sm text-text-muted border-t border-white/5 pt-6">
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(221,77,6,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Secure Transactions</span>
                                     </span>
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">Admin Dashboard</span>
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(221,77,6,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Admin Dashboard</span>
                                     </span>
                                 </div>
                             </div>
                         </motion.div>
+
+                        {/* The Bodhi Films Project */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="group relative p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[32px] bg-[#0a0500]/60 backdrop-blur-xl border border-white/5 hover:border-blue-500/30 transition-all duration-700 overflow-hidden cursor-pointer"
+                        >
+                            {/* Hover inner glow */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+                            <div className="relative z-10">
+                                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6 transition-transform duration-500 group-hover:-translate-y-1">
+                                    <Sparkles size={12} className="text-blue-400 md:w-4 md:h-4" />
+                                    <span className="text-[10px] md:text-xs text-blue-400 font-mono tracking-widest uppercase">CRM & Dynamic Web</span>
+                                </div>
+                                <h3 className="text-2xl md:text-3xl font-hero font-bold text-white mb-4 group-hover:text-blue-400 transition-colors duration-500">
+                                    <a href="https://thebodhifilms.in/" target="_blank" rel="noopener noreferrer" className="hover:underline decoration-blue-500/50 underline-offset-4">
+                                        The Bodhi Films
+                                    </a>
+                                </h3>
+                                <div className="text-sm md:text-base text-text-muted leading-relaxed mb-8 space-y-4">
+                                    <p>A completely dynamic production house website integrated with a powerful CRM panel for comprehensive content monitoring and management.</p>
+                                    <ul className="list-disc pl-4 space-y-2">
+                                        <li><strong className="text-white/90 font-medium">Frontend:</strong> Engineered a highly interactive and visually stunning UI using React and Tailwind CSS.</li>
+                                        <li><strong className="text-white/90 font-medium">Backend:</strong> Built a robust server-side architecture using Laravel and MySQL for seamless data management.</li>
+                                        <li><strong className="text-white/90 font-medium">CRM Integration:</strong> Implemented a full-featured CRM panel allowing the client to monitor and manage all dynamic aspects.</li>
+                                    </ul>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mb-8">
+                                    {['React', 'Tailwind', 'Laravel', 'MySQL', 'Git'].map((tech) => (
+                                        <span key={tech} className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] md:text-xs font-mono tracking-wide rounded-md">
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs md:text-sm text-text-muted border-t border-white/5 pt-6">
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">CRM Panel</span>
+                                    </span>
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Dynamic Content</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+
+                    {/* Hidden/Expanded Projects Row */}
+                    <div className={`grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 relative z-10 mt-6 md:mt-8 lg:mt-12 transition-all duration-1000 overflow-hidden ${showAllProjects ? 'max-h-[3000px]' : 'max-h-[220px] md:max-h-[280px]'}`}>
+                        
+                        {!showAllProjects && (
+                            <div className="absolute inset-0 z-50 flex flex-col items-center justify-end pb-8 md:pb-12">
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0500] via-[#0a0500]/95 to-transparent pointer-events-none" />
+                                <div className="relative z-10 cursor-pointer pointer-events-auto" onClick={(e) => { e.stopPropagation(); setShowAllProjects(true); }}>
+                                    <MagneticButton 
+                                        onClick={() => setShowAllProjects(true)}
+                                        className="px-8 py-4 bg-white text-black hover:bg-primary hover:text-white font-bold rounded-full flex items-center gap-2 shadow-[0_0_40px_rgba(255,255,255,0.2)] transition-all duration-500 cursor-pointer"
+                                    >
+                                        View All Projects <ArrowRight size={18} />
+                                    </MagneticButton>
+                                </div>
+                            </div>
+                        )}
 
                         {/* Plantation at Home Project */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="group relative p-4 sm:p-6 md:p-8 rounded-xl md:rounded-2xl bg-surface/50 border border-white/10 hover:border-primary/30 transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(0,240,255,0.3)]"
+                            transition={{ duration: 0.8, delay: 0.1 }}
+                            className={`group relative p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[32px] bg-[#0a0500]/60 backdrop-blur-xl border border-white/5 transition-all duration-700 overflow-hidden ${showAllProjects ? 'hover:border-green-500/30 cursor-pointer' : ''}`}
                         >
-                            <div>
-                                <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 mb-3 md:mb-4">
-                                    <Sparkles size={10} className="text-green-400 md:w-3 md:h-3" />
-                                    <span className="text-[10px] md:text-xs text-green-400 font-semibold">E-Commerce</span>
+                            {/* Hover inner glow */}
+                            <div className={`absolute inset-0 bg-gradient-to-br from-green-500/10 via-transparent to-transparent transition-opacity duration-700 pointer-events-none ${showAllProjects ? 'opacity-0 group-hover:opacity-100' : 'opacity-0'}`} />
+
+                            <div className={`relative z-10 transition-all duration-700 ${!showAllProjects ? 'opacity-40 select-none pointer-events-none blur-[1px]' : ''}`}>
+                                <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 mb-6 transition-transform duration-500 ${showAllProjects ? 'group-hover:-translate-y-1' : ''}`}>
+                                    <Sparkles size={12} className="text-green-400 md:w-4 md:h-4" />
+                                    <span className="text-[10px] md:text-xs text-green-400 font-mono tracking-widest uppercase">E-Commerce</span>
                                 </div>
-                                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 md:mb-3">Plantation At Home</h3>
-                                <p className="text-xs md:text-sm text-text-muted leading-relaxed mb-3 md:mb-4">
-                                    Online nursery platform built with Angular, SCSS, Bootstrap, and Laravel REST API.
-                                    Features responsive design, product browsing, and comprehensive admin controls.
-                                </p>
-                                <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
+                                <h3 className={`text-2xl md:text-3xl font-hero font-bold text-white mb-4 transition-colors duration-500 ${showAllProjects ? 'group-hover:text-green-400' : ''}`}>Plantation At Home</h3>
+                                <div className="text-sm md:text-base text-text-muted leading-relaxed mb-8 space-y-4">
+                                    <p>Developed a comprehensive online nursery plant selling platform utilizing Angular, SCSS, Bootstrap, and Laravel REST API with MySQL, creating an intuitive web application for plant enthusiasts.</p>
+                                    <ul className="list-disc pl-4 space-y-2">
+                                        <li>Developed responsive frontend with Angular's latest version, implementing dynamic components for seamless product browsing and user interaction using SCSS and Bootstrap.</li>
+                                        <li>Constructed robust Laravel REST APIs with secure endpoints for product management, user authentication, and order processing.</li>
+                                        <li>Designed an efficient MySQL database schema for inventory and transaction tracking.</li>
+                                        <li>Implemented a comprehensive admin dashboard with role-based access control, enabling full website management including product inventory, user accounts, and order processing.</li>
+                                    </ul>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mb-8">
                                     {['Angular', 'Laravel', 'MySQL', 'Bootstrap', 'SCSS'].map((tech) => (
-                                        <span key={tech} className="px-2 py-0.5 md:py-1 bg-white/5 text-text-muted text-[10px] md:text-xs rounded">
+                                        <span key={tech} className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] md:text-xs font-mono tracking-wide rounded-md">
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
-                                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs md:text-sm text-text-muted">
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">REST API</span>
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-xs md:text-sm text-text-muted border-t border-white/5 pt-6">
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">REST API</span>
                                     </span>
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">Responsive Design</span>
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Responsive Design</span>
                                     </span>
                                 </div>
                             </div>
                         </motion.div>
 
-                        {/* Tripatakaland Travel Agency - Fading Card */}
+                        {/* Tripatakaland Travel Agency */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.3 }}
-                            className="group relative p-4 sm:p-6 md:p-8 rounded-xl md:rounded-2xl bg-surface/50 border border-white/10 hover:border-violet-500/30 transition-all duration-500 hover:shadow-[0_0_50px_-10px_rgba(139,92,246,0.3)]"
-                            style={{ opacity: 0.7, filter: 'blur(0.5px)', transform: 'scale(0.98)' }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className={`group relative p-6 sm:p-8 md:p-10 rounded-2xl md:rounded-[32px] bg-[#0a0500]/60 backdrop-blur-xl border border-white/5 transition-all duration-700 overflow-hidden ${showAllProjects ? 'hover:border-violet-500/30 cursor-pointer' : ''}`}
                         >
-                            <div>
-                                <div className="inline-flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 mb-3 md:mb-4">
-                                    <Sparkles size={10} className="text-violet-500 md:w-3 md:h-3" />
-                                    <span className="text-[10px] md:text-xs text-violet-500 font-semibold">Travel Agency</span>
+                            {/* Hover inner glow */}
+                            <div className={`absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-transparent transition-opacity duration-700 pointer-events-none ${showAllProjects ? 'opacity-0 group-hover:opacity-100' : 'opacity-0'}`} />
+
+                            <div className={`relative z-10 transition-all duration-700 ${!showAllProjects ? 'opacity-40 select-none pointer-events-none blur-[1px]' : ''}`}>
+                                <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 mb-6 transition-transform duration-500 ${showAllProjects ? 'group-hover:-translate-y-1' : ''}`}>
+                                    <Sparkles size={12} className="text-violet-400 md:w-4 md:h-4" />
+                                    <span className="text-[10px] md:text-xs text-violet-400 font-mono tracking-widest uppercase">Travel Agency</span>
                                 </div>
-                                <h3 className="text-xl md:text-2xl font-display font-bold text-white mb-2 md:mb-3">Tripatakaland Travels</h3>
-                                <p className="text-xs md:text-sm text-text-muted leading-relaxed mb-3 md:mb-4">
+                                <h3 className={`text-2xl md:text-3xl font-hero font-bold text-white mb-4 transition-colors duration-500 ${showAllProjects ? 'group-hover:text-violet-400' : ''}`}>Tripatakaland Travels</h3>
+                                <p className="text-sm md:text-base text-text-muted leading-relaxed mb-8 max-w-3xl">
                                     Modern travel agency platform for creating and managing dynamic travel packages. Features real-time content updates and role-based access for admins, agents, and customers.
                                 </p>
-                                <div className="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
+                                <div className="flex flex-wrap gap-2 mb-8">
                                     {['Angular', 'Laravel', 'Tailwind', 'MySQL', 'Bootstrap'].map((tech) => (
-                                        <span key={tech} className="px-2 py-0.5 md:py-1 bg-white/5 text-text-muted text-[10px] md:text-xs rounded">
+                                        <span key={tech} className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] md:text-xs font-mono tracking-wide rounded-md">
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
-                                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs md:text-sm text-text-muted">
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">Dynamic Packages</span>
+                                <div className="flex flex-col sm:flex-row sm:items-center gap-6 text-xs md:text-sm text-text-muted border-t border-white/5 pt-6">
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-violet-500 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Dynamic Packages</span>
                                     </span>
-                                    <span className="flex items-center gap-1">
-                                        <CheckCircle size={12} className="text-green-400 md:w-[14px] md:h-[14px]" />
-                                        <span className="text-[10px] md:text-xs">Role-based Access</span>
+                                    <span className="flex items-center gap-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-violet-500 shadow-[0_0_8px_rgba(139,92,246,0.8)]" />
+                                        <span className="text-xs uppercase tracking-wider font-semibold text-white/80">Role-based Access</span>
                                     </span>
                                 </div>
                             </div>
@@ -626,16 +731,16 @@ function ResumePage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="text-center mb-20"
+                        className="text-center mb-16 md:mb-24"
                     >
-                        <span className="text-primary font-mono text-xs tracking-widest uppercase mb-4 block">
+                        <span className="text-primary font-mono text-[10px] md:text-xs tracking-widest uppercase mb-4 block">
                             Why Hire Me
                         </span>
-                        <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">
-                            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-violet-500">Trusted</span> Tech Partner
+                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
+                            Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">Trusted</span> Tech Partner
                         </h2>
-                        <p className="text-lg text-text-muted max-w-3xl mx-auto">
-                            Delivering excellence in every project with proven expertise and dedication
+                        <p className="text-sm md:text-lg text-text-muted max-w-2xl mx-auto font-mono tracking-wide">
+                            Delivering excellence in every project with proven expertise and dedication.
                         </p>
                     </motion.div>
 
@@ -663,63 +768,65 @@ function ResumePage() {
             </section>
 
             {/* Stats Section */}
-            <section className="py-12 md:py-16 lg:py-20 px-4 md:px-6">
-                <div className="w-full max-w-[90%] mx-auto">
+            <section className="py-12 md:py-16 lg:py-20 px-4 md:px-6 relative">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(221,77,6,0.05)_0%,transparent_70%)] pointer-events-none" />
+                <div className="w-full max-w-[90%] mx-auto relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 lg:gap-8 bg-surface/50 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-3xl p-6 md:p-8 lg:p-12"
+                        className="flex flex-col md:flex-row items-center justify-between gap-12 md:gap-4 bg-[#0a0500]/80 backdrop-blur-3xl border border-white/10 rounded-[2rem] md:rounded-[4rem] p-10 md:p-12 lg:p-16 shadow-[0_0_50px_-20px_rgba(221,77,6,0.2)]"
                     >
                         <StatItem value="5+" label="Years Experience" />
-                        <StatItem value="20+" label="Projects Completed" />
-                        <StatItem value="90%" label="Client Satisfaction" />
+                        <div className="hidden md:block w-[1px] h-20 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
+                        <StatItem value="20+" label="Projects Delivered" />
+                        <div className="hidden md:block w-[1px] h-20 bg-gradient-to-b from-transparent via-primary/30 to-transparent" />
+                        <StatItem value="100%" label="Client Satisfaction" />
+                        <div className="hidden md:block w-[1px] h-20 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
                         <StatItem value="Remote" label="Work Style" />
                     </motion.div>
                 </div>
             </section>
 
-            {/* CTA Section */}
-            <section className="py-16 md:py-24 lg:py-32 px-4 md:px-6 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-background via-primary/5 to-background" />
+            {/* Massive CTA Section */}
+            <section className="py-24 md:py-32 lg:py-40 px-4 md:px-6 relative overflow-hidden">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(221,77,6,0.15)_0%,transparent_60%)] pointer-events-none" />
 
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="max-w-4xl mx-auto text-center relative z-10"
+                    transition={{ duration: 1 }}
+                    className="max-w-5xl mx-auto text-center relative z-10"
                 >
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 md:mb-6 px-4">
-                        Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-violet-500">build</span> something amazing?
-                    </h2>
-                    <p className="text-base md:text-lg text-text-muted mb-4 max-w-2xl mx-auto px-4">
-                        Let's transform your ideas into reality. Available for freelance projects and long-term collaborations.
-                    </p>
-
-                    <div className="flex flex-wrap justify-center gap-3 md:gap-4 text-xs md:text-sm text-text-muted mb-8 md:mb-10 px-4">
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0 md:w-4 md:h-4" />
-                            <span className="whitespace-nowrap">Quick Response</span>
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8 md:mb-10 shadow-xl shadow-black/50">
+                        <span className="relative flex h-2.5 w-2.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]"></span>
                         </span>
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0 md:w-4 md:h-4" />
-                            <span className="whitespace-nowrap">Flexible Hours</span>
-                        </span>
-                        <span className="flex items-center gap-1.5 md:gap-2">
-                            <CheckCircle size={14} className="text-green-400 flex-shrink-0 md:w-4 md:h-4" />
-                            <span className="whitespace-nowrap">Fair Pricing</span>
-                        </span>
+                        <span className="text-xs font-mono tracking-widest text-white/80 uppercase">Available For New Projects</span>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center px-4 max-w-md sm:max-w-none mx-auto">
-                        <MagneticButton className="h-14 md:h-16 px-8 md:px-10 bg-primary text-black hover:bg-white font-bold text-base md:text-lg flex items-center gap-2 justify-center w-full sm:w-auto" onClick={() => window.dispatchEvent(new CustomEvent('openClientInfoModal'))}>
-                            <Mail size={18} className="md:w-[22px] md:h-[22px]" /> Start a Project
+                    <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-hero font-bold text-white mb-6 md:mb-8 tracking-tight uppercase leading-[0.9]">
+                        Let's Build <br className="hidden md:block" />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400 drop-shadow-[0_0_30px_rgba(221,77,6,0.3)]">Something Epic</span>
+                    </h2>
+
+                    <p className="text-base md:text-xl text-text-muted mb-10 md:mb-12 max-w-2xl mx-auto px-4 font-mono tracking-wide">
+                        Transforming bold ideas into premium digital experiences. Whether you need a freelance expert or a long-term technical partner.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center px-4 max-w-md sm:max-w-none mx-auto">
+                        <MagneticButton
+                            className="h-16 md:h-20 px-8 md:px-12 bg-primary text-black hover:bg-white font-bold text-lg md:text-xl flex items-center gap-3 justify-center w-full sm:w-auto uppercase tracking-wide rounded-full shadow-[0_0_30px_rgba(221,77,6,0.3)] transition-all"
+                            onClick={() => window.dispatchEvent(new CustomEvent('openClientInfoModal'))}
+                        >
+                            <Mail size={24} /> Start a Project
                         </MagneticButton>
                         <button
                             onClick={() => window.dispatchEvent(new CustomEvent('openWhatsAppModal'))}
-                            className="h-14 md:h-16 px-8 md:px-10 rounded-full border border-white/20 text-white hover:bg-white/5 font-medium transition-colors text-base md:text-lg flex items-center justify-center w-full sm:w-auto"
+                            className="h-16 md:h-20 px-8 md:px-12 rounded-full border border-white/20 text-white hover:bg-white hover:text-black font-bold transition-all duration-300 text-lg md:text-xl flex items-center justify-center w-full sm:w-auto uppercase tracking-wide bg-white/5 backdrop-blur-md"
                         >
                             Chat on WhatsApp
                         </button>
@@ -776,22 +883,27 @@ function FeatureCard({ icon, title, description, delay }: any) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay }}
-            className="p-6 md:p-8 rounded-2xl bg-surface/50 border border-white/10 hover:border-primary/30 transition-colors"
+            className="group relative p-8 md:p-10 rounded-2xl md:rounded-[32px] bg-[#0a0500]/60 backdrop-blur-xl border border-white/5 hover:border-primary/30 transition-all duration-700 overflow-hidden cursor-pointer shadow-xl hover:shadow-[0_20px_40px_-10px_rgba(221,77,6,0.15)]"
         >
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 md:mb-6">
-                {icon}
+            {/* Background Hover Glow */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+            <div className="relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/10 to-transparent border border-white/10 flex items-center justify-center mb-8 shadow-inner group-hover:scale-110 group-hover:border-primary/30 transition-all duration-500">
+                    {icon}
+                </div>
+                <h3 className="text-xl md:text-2xl font-hero font-bold text-white mb-4 group-hover:text-primary transition-colors duration-500">{title}</h3>
+                <p className="text-sm md:text-base text-text-muted leading-relaxed font-mono tracking-wide">{description}</p>
             </div>
-            <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-            <p className="text-sm md:text-base text-text-muted leading-relaxed">{description}</p>
         </motion.div>
     );
 }
 
 function StatItem({ value, label }: any) {
     return (
-        <div className="text-center">
-            <div className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-violet-500 mb-1 md:mb-2">{value}</div>
-            <div className="text-[10px] md:text-xs font-mono uppercase tracking-wider text-text-muted">{label}</div>
+        <div className="text-center group w-full md:w-auto">
+            <div className="text-4xl md:text-5xl lg:text-6xl font-hero font-bold text-white mb-2 md:mb-3 group-hover:scale-110 group-hover:text-primary transition-all duration-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">{value}</div>
+            <div className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-primary/80">{label}</div>
         </div>
     );
 }
